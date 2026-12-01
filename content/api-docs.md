@@ -198,6 +198,8 @@ The gpt-image models (`gpt-image-2.6`, `gpt-image-2.5`, `gpt-image-2`) scale by 
 
 Size scales the same way on every route. The ladder that applies to a given model is published with it as `billing.scales`, so a client can compute the price without hardcoding these tables or guessing which one is in force. At most 10 images are billed per request: a larger `n` is clamped to that number for both the hold and the charge, and providers may return fewer images than asked for.
 
+On `cx/gpt-image-*` quality and size are a preference, not a guarantee: the backend picks the quality and size it draws at itself, and the charge follows the quality and size the request asked for, whatever comes back.
+
 Other non-token units (`character` for speech, `minute` for transcription, `request` for search and fetch) charge `ceil(base_tokens × units × coefficient.output)`; a transcription is billed by started minute, so 61 seconds counts as two.
 
 Image and video models are priced per model and tier — resolution, sound, quality — at 50 % of the vendor's own API list price (Seedance: of the market price, which is above ByteDance's list), the same number in every namespace that serves the model, except `krea/`: there the same rows sell at 75 % of that list price, but `krea/kling-3.0` at 91 % (std, pro, 4k), 103 % (std+audio) and 109 % (pro+audio), `krea/veo-3.1-lite` at 91 %. A few `anymedia/` models sell at a share of their own: `anymedia/seedance-2-5` at 83 % (480p) and 80 % (1080p), `anymedia/seedance-2-5-draft` at 66 %, `anymedia/hailuo-02` at 53 %, `anymedia/wan-3.0` at 70 %, `anymedia/seedream-5-lite` at 94 %, `anymedia/seedream-5-pro` at 66 %. Grok video sells at a share of its own too: `xai/grok-imagine-video` at 12.5 %, `xai/grok-imagine-video-1.5` at 12.5 %. The price reaches a client as `billing.base_tokens`, `billing.scales` and `billing.rates`, so the rule never has to be applied by hand.
@@ -477,10 +479,14 @@ jq -r ".data[0].b64_json" result.json | base64 --decode > image.png
 | prompt | Required. Describe the result and how a reference should be used. Each model takes a prompt of up to maxPromptChars characters, listed in GET /v1/models/info?id=<model> (for example 5000 on anymedia/seedream-5-pro, 4000 on anymedia/seedream-4.5, 2500 on anymedia/nano-banana-2); a longer prompt is refused with 400 prompt_too_long before anything is held or charged. |
 | n | Optional number of images, at most 10 — a larger value is clamped to that. Each delivered image is billed separately, from 100,000 tokens for a medium square one, scaled by quality and size. |
 | size | Optional. Common values: 1024x1024, 1792x1024, 1024x1792. Availability depends on the model. |
-| quality | Optional: low, medium, high, or auto where supported. The DALL·E-3 names standard and hd are accepted too, and are billed as medium and high. |
+| quality | Optional: low, medium, high, or auto where supported. The DALL·E-3 names standard and hd are accepted too, and are billed as medium and high. On the cx/gpt-image-* models quality and size are a preference, not a guarantee: the backend picks the quality and size it draws at itself — a 1024x1024 request may come back as 1254x1254, a high one drawn at medium — and the image is billed at the quality and size the request asked for. |
 | image / images | Optional one or several base64 data URLs for references. Up to four references in Image Studio. Grok Imagine (xai/grok-imagine-image, -2.0, -quality) edits with up to five, as PNG, JPEG or WebP, and also takes public https links; it takes no mask. An edit is billed as one image of the model. A model that draws from the prompt alone refuses them with 400 reference_images_unsupported, and so does a model that edits when sent more references than it takes or a mask it takes none of; nothing is charged. While the route that takes them is down, an edit is answered 503 reference_images_unavailable. |
 | output_format | Optional png, jpeg, or webp where supported. |
 | response_format | Use b64_json to receive base64 in JSON. Save it as a file locally. What a model returns without this parameter depends on the model, so pass it when you need one shape. |
+
+| Header | Description |
+| --- | --- |
+| Idempotency-Key | Optional, on a request with background: true (or Prefer: respond-async) and on POST /v1/images/jobs. Sent again with the same request, the same key returns the job that request already created — the same 202 and id, with Idempotent-Replayed: true — instead of creating a second one, so a retry after a lost answer is charged once. 1 to 255 visible ASCII characters, scoped to the API key, and kept as long as the job it created; the same key with a different request is refused with 422 idempotency_key_reused. A synchronous request ignores it. |
 
 ## Video generation
 
@@ -556,7 +562,7 @@ curl -sS "https://anymodel.org/v1/videos/REQUEST_ID/content" \
 | --- | --- |
 | model | Use xai/grok-imagine-video or xai/grok-imagine-video-1.5. Version 1.5 supports native 1080p for text-to-video and image-to-video. |
 | prompt | Required. Describe motion, camera, subject, lighting and style. Each model takes a prompt of up to maxPromptChars characters, listed in GET /v1/models/info?id=<model> (4096 on Grok Imagine, 4000 on Seedance 2.0, 15000 on Seedance 2.5); a longer prompt is refused with 400 prompt_too_long before anything is held or charged. |
-| image | Optional for image-to-video: { url: "https://..." } or a supported data URL containing the source frame. Not taken by anymedia/kling-3-omni (frames: anymedia/kling-3.0), anymedia/minimax-h3-max, anymedia/hailuo-02, anymedia/kling-2.5, anymedia/wan-3.0: a request with image, image_url, start_image or end_image is refused with 400 unsupported_reference_images before anything is held. |
+| image | Optional for image-to-video: { url: "https://..." } or a supported data URL containing the source frame. Not taken by anymedia/pixverse-v6, anymedia/kling-3-omni (frames: anymedia/kling-3.0), anymedia/minimax-h3-max, anymedia/hailuo-02, anymedia/kling-2.5, anymedia/wan-3.0: a request with image, image_url, start_image or end_image is refused with 400 unsupported_reference_images before anything is held. |
 | duration | 1–15 seconds. Billed per started second. Omit it and the request is billed for the full 15 seconds — send it explicitly. |
 | resolution | 480p or 720p on grok-imagine-video; 480p, 720p, or 1080p on grok-imagine-video-1.5 — omit it there and the request is billed at that model's dearest rate. Other video models that offer a choice take one of the tiers their billing.rates lists (GET /v1/models/info?id=<model>): a resolution or a mode, with "+audio" for the same with sound — 720p, 1080p, 720p+audio, 1080p+audio and 4k (with sound) on anymedia/kling-3-omni; omitted, the first tier listed is rendered and billed. |
 | aspect_ratio | Optional output aspect ratio, for example 16:9, 9:16, 1:1, 4:3, or 3:4. Image-to-video defaults to the source image ratio. |
@@ -704,7 +710,28 @@ The answer is `202 Accepted`, with `Location` naming the poll URL and `Retry-Aft
 }
 ```
 
-The request is checked before it is accepted as a synchronous one would be: a missing or malformed `model`, a missing `prompt`, a model that has been withdrawn, and a balance that does not cover one image at the requested quality and size are refused on the spot with the same `400`, `404` and `402`. A key may have 16 requests queued or running and 200 kept at a time; past that the answer is `429` with `Retry-After`.
+The request is checked before it is accepted as a synchronous one would be: a missing or malformed `model`, a missing `prompt`, a model that has been withdrawn, and a balance that does not cover one image at the requested quality and size are refused on the spot with the same `400`, `404` and `402`. A key may have 16 requests queued or running and 500 kept at a time; past that the answer is `429` with `Retry-After`.
+
+### Retrying safely: Idempotency-Key
+
+A `202` that never reached you — a dropped connection, your own timeout — does not mean the request was not taken, and sending it again without a key starts a second picture and pays for it. Generate a key once per request, send it in the `Idempotency-Key` header, and send the same key with every retry of that request:
+
+```bash
+IDEMPOTENCY_KEY=$(uuidgen)
+curl -sS https://anymodel.org/v1/images/generations \
+  -X POST \
+  -H "Authorization: Bearer $ANYMODEL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -d '{"model": "gpt-image-2", "prompt": "Editorial product photo of a ceramic coffee cup on a blue table, soft daylight", "background": true}'
+```
+
+- The key is 1 to 255 visible ASCII characters — a UUID will do; case matters. Any other value is refused with `400` `invalid_idempotency_key` before the model or the balance is looked at.
+- A key belongs to the API key that sent it and lives as long as the job it started, 24 hours; after that the same key starts a new request.
+- The same key with the same request is answered as the first time — `202` with the same `id`, `Location` and `poll_url` — with the job's current `status` and the header `Idempotent-Replayed: true`. No second job is created, and nothing is held or charged again. Two identical requests sent at the same moment get one job.
+- The same key with a different request — another body, or the same body on another route — is refused with `422` `idempotency_key_reused` and `X-Should-Retry: false`; a new request needs a new key. Two bodies are the same request when they hold the same fields with the same values, in any order; on `/v1/images/generations` the `"background": true` flag and the `Prefer` header are not part of it.
+- A refusal that comes before the job is created — `400`, `402`, `404`, `429` — does not use the key up: send the request again with it. A job that has failed is answered again as it failed; to try again, send a new key.
+- `POST /v1/images/edits` with `"background": true` and `POST /v1/images/jobs` take the header the same way, each bound to its own route. A synchronous request ignores it: nothing of its answer is kept to hand to a retry, so ask for an asynchronous answer when you need to retry safely.
 
 ### Collecting the result
 
@@ -771,6 +798,6 @@ An error response carries `X-Request-Id` (also repeated as `request_id` in the b
 - `404` — what the request names is not there; `message` says what. A path under `/v1` that is not an endpoint of this API carries the `code` `unknown_url` instead of the `model_not_found` in the table, and its `message` names the method and the path.
 - `429` — slow down and retry after `Retry-After` seconds.
 - `503` — more than one failure arrives with this status; `code` says which. The API never answers `502` or `504`: an upstream failure and an upstream timeout are sent as `503` with the codes `bad_gateway` and `gateway_timeout`, because the CDN in front of the API replaces the body of those two statuses with a page of its own.
-- `5xx` — transient; retry with backoff. A request that produced no output is not charged, with one exception: a video job is booked once the provider accepts it, and a job that then ends without a video is reversed by a refund (see the video section). A `503` with the `code` `reference_images_unavailable` refuses an edit — reference images in `image`, `images` or a mask — while the route that takes them is down; the same model still draws from a prompt alone.
+- `5xx` — transient; retry with backoff. A request that produced no output is not charged, with one exception: a video job is booked once the provider accepts it, and a job that then ends without a video is reversed by a refund (see the video section). A `503` with the `code` `reference_images_unavailable` refuses an edit — reference images in `image`, `images` or a mask — while the route that takes them is down; the same model still draws from a prompt alone. An HTML error page instead of this JSON shape comes from the network edge, not from the API. One cause is on the sending side: a large request whose upload takes minutes can be cut off before the API has read it. A request with reference images uploads fastest when they are passed as links rather than as inline base64.
 
 This is the shape on every endpoint, including the Anthropic-format `/v1/messages`; only the Gemini-compatible `/v1beta` routes answer in Google's error shape.
