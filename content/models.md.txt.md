@@ -74,6 +74,38 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   {% /card %}
 
+  {% card description="Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video." title="Gemini 4 Live" variant="model-card" %}
+  {% section class="model-specs" %}
+  *   *Model code* **gemini-4-live**
+  *   *Context* **128K tokens**
+  *   *Max output* **64K tokens**
+  *   *Modalities* **Audio, Video, Image, Text**
+
+  {% /section %}
+
+  {% section class="card-actions" %}
+  {% button href="https://aistudio.google.com/live?model=gemini-4-live" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-live" icon="arrow_forward" tooltip="View models" variant="icon-primary" /%}
+
+  {% /section %}
+
+  {% /card %}
+
+  {% card description="Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices." title="Gemini 4 Live Translate" variant="model-card" %}
+  {% section class="model-specs" %}
+  *   *Model code* **gemini-4-live-translate**
+  *   *Context* **16K tokens**
+  *   *Max output* **32K tokens**
+  *   *Modalities* **Audio (speech), Text (transcript)**
+
+  {% /section %}
+
+  {% section class="card-actions" %}
+  {% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-live-translate" icon="arrow_forward" tooltip="View models" variant="icon-primary" /%}
+
+  {% /section %}
+
+  {% /card %}
+
 {% /card-grid %}
 
 ## All Gemini 4 models  {% id="all-gemini-4-models" %}
@@ -101,6 +133,16 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   * [Gemini 4 Argon](/docs/models/gemini-4-argon)
   * `gemini-4-argon`
+
+  ---
+
+  * [Gemini 4 Live](/docs/models/gemini-4-live)
+  * `gemini-4-live`
+
+  ---
+
+  * [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
+  * `gemini-4-live-translate`
 {% /table %}
 
 ## Gemini 3  {% id="gemini-3" %}
@@ -108,9 +150,9 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 {% card-grid %}
   {% card badge="Stable" description="Our previous-generation Flash model for software engineering, autonomous agents, and complex enterprise workflows." href="/docs/models/gemini-3.8-flash" icon="spark" title="Gemini 3.8 Flash" variant="model" /%}
 
-  {% card badge="New" description="Default Live API model for most low-latency voice agent experiences without reasoning delays." href="/docs/models/gemini-3.8-live" icon="settings_voice" title="Gemini 3.8 Live" variant="model" /%}
+  {% card badge="Stable" description="Previous-generation Live API model for low-latency voice agent experiences." href="/docs/models/gemini-3.8-live" icon="settings_voice" title="Gemini 3.8 Live" variant="model" /%}
 
-  {% card badge="New" description="High-reasoning Live API model for voice interactions, recommended when higher background reasoning is required." href="/docs/models/gemini-3.8-live-extended-thinking" icon="psychology" title="Gemini 3.8 Live Extended Thinking" variant="model" /%}
+  {% card badge="Stable" description="Previous-generation Live API model with background reasoning for voice interactions." href="/docs/models/gemini-3.8-live-extended-thinking" icon="psychology" title="Gemini 3.8 Live Extended Thinking" variant="model" /%}
 
   {% card badge="New" description="Flagship creative text-to-speech model for studio-grade voice fidelity, expressive acting, Voice design, and Voice replication." href="/docs/models/gemini-3.8-flash-tts" icon="graphic_eq" title="Gemini 3.8 Flash TTS" variant="model" /%}
 
@@ -138,9 +180,9 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   {% card badge="Preview" description="Frontier-class performance rivaling larger models at a fraction of the cost." href="/docs/models/gemini-3-flash-preview" icon="spark" title="Gemini 3 Flash" variant="model" /%}
 
-  {% card badge="Preview" description="Low-latency, real-time speech to speech translation model that supports 70+ languages." href="/docs/models/gemini-3.5-live-translate-preview" icon="translate" title="Gemini 3.5 Live Translate" variant="model" /%}
+  {% card badge="Preview" description="Previous-generation real-time speech-to-speech translation model. We recommend updating to Gemini 4 Live Translate." href="/docs/models/gemini-3.5-live-translate-preview" icon="translate" title="Gemini 3.5 Live Translate" variant="model" /%}
 
-  {% card badge="Preview" description="Legacy Live API preview model. We recommend updating to Gemini 3.8 Live." href="/docs/models/gemini-3.1-flash-live-preview" icon="settings_voice" title="Gemini 3.1 Flash Live" variant="model" /%}
+  {% card badge="Preview" description="Legacy Live API preview model. We recommend updating to Gemini 4 Live." href="/docs/models/gemini-3.1-flash-live-preview" icon="settings_voice" title="Gemini 3.1 Flash Live" variant="model" /%}
 
   {% card badge="Preview" description="Legacy TTS preview model. We recommend updating to Gemini 3.8 Flash TTS or Gemini 3.8 Flash-Lite TTS." href="/docs/models/gemini-3.1-flash-tts-preview" icon="graphic_eq" title="Gemini 3.1 Flash TTS" variant="model" /%}
 
@@ -254,13 +296,11 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
 {% callout type="caution" %}
   `gemini-2.5-flash` is [deprecated](/docs/deprecations#gemini-2.5-flash-models)
-  and is no longer available to select in Google AI Studio (API access to the 2.5
-  models is limited to existing users). Effective December 1, 2026, all API
-  requests to `gemini-2.5-flash` will automatically route to
+  and no longer available to select in Google AI Studio. API requests to
+  `gemini-2.5-flash` automatically route to its replacement,
   [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite). Update your model
   string to `gemini-3.5-flash-lite` and review the
-  [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite)
-  before December 1, 2026.
+  [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite).
 
 {% /callout %}
 
@@ -268,13 +308,6 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   * Model
   * Description
   * Endpoint
-
-  ---
-
-  * [Gemini 2.5 Flash](/docs/models/gemini-2.5-flash)
-  * Our best price-performance model for low-latency, high-volume tasks that
-    require reasoning.
-  * `gemini-2.5-flash`
 
   ---
 
@@ -326,13 +359,11 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
 {% callout type="caution" %}
   `gemini-2.5-pro` is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and
-  is no longer available to select in Google AI Studio (API access to the 2.5
-  models is limited to existing users). Effective December 1, 2026, all API
-  requests to `gemini-2.5-pro` will automatically route to
+  no longer available to select in Google AI Studio. API requests to
+  `gemini-2.5-pro` automatically route to its replacement,
   [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash). Update your model string to
   `gemini-3.8-flash` and review the
-  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash)
-  before December 1, 2026.
+  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
 
 {% /callout %}
 
@@ -340,13 +371,6 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   * Model
   * Description
   * Endpoint
-
-  ---
-
-  * [Gemini 2.5 Pro](/docs/models/gemini-2.5-pro)
-  * Our most advanced model for complex tasks, featuring deep reasoning and
-    coding capabilities in the 2.5 family.
-  * `gemini-2.5-pro`
 
   ---
 
@@ -368,16 +392,32 @@ listed in other sections*
 
   ---
 
+  * [Gemini 4 Live](/docs/models/gemini-4-live)
+  * Unified real-time multimodal audio model with fast default responses,
+    configurable thinking levels, over 2,000 expressive voices, and Proactive
+    Video.
+  * `gemini-4-live`
+
+  ---
+
+  * [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
+  * Real-time speech-to-speech translation across 70+ languages, starting in
+    under two seconds with instant voice replication or over 2,000 preset
+    voices.
+  * `gemini-4-live-translate`
+
+  ---
+
   * [Gemini 3.8 Live](/docs/models/gemini-3.8-live)
-  * The default option for most low-latency voice agent experiences and real-time
-    dialogue without reasoning delays.
+  * Previous-generation Live API model for low-latency voice agent experiences.
+    We recommend updating to Gemini 4 Live.
   * `gemini-3.8-live`
 
   ---
 
   * [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking)
-  * Our high-reasoning audio-to-audio model, recommended when higher background
-    reasoning is required during live interactions.
+  * Previous-generation Live API model with background reasoning for voice
+    interactions. We recommend updating to Gemini 4 Live.
   * `gemini-3.8-live-extended-thinking`
 
   ---
@@ -397,7 +437,7 @@ listed in other sections*
   ---
 
   * [Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview)
-  * Legacy audio-to-audio preview model. We recommend updating to Gemini 3.8 Live.
+  * Legacy audio-to-audio preview model. We recommend updating to Gemini 4 Live.
   * `gemini-3.1-flash-live-preview`
 
   ---

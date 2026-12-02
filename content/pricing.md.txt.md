@@ -124,22 +124,19 @@ multi-step agents, and long-decode generation up to 1M tokens.
 
   * Input price
   * Not available
-  * $2.00 through November 30, 2026.   
-  $4.00 starting December 1, 2026.
+  * $4.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $10.00 through November 30, 2026.   
-  $20.00 starting December 1, 2026.
+  * $20.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.10 through November 30, 2026.   
-  $0.20 starting December 1, 2026.   
+  * $0.20   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -180,22 +177,19 @@ multi-step agents, and long-decode generation up to 1M tokens.
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -217,22 +211,19 @@ multi-step agents, and long-decode generation up to 1M tokens.
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -254,22 +245,19 @@ multi-step agents, and long-decode generation up to 1M tokens.
 
   * Input price
   * Not available
-  * $3.60 through November 30, 2026.   
-  $7.20 starting December 1, 2026.
+  * $7.20
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $18.00 through November 30, 2026.   
-  $36.00 starting December 1, 2026.
+  * $36.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.18 through November 30, 2026.   
-  $0.36 starting December 1, 2026.   
+  * $0.36   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -343,22 +331,19 @@ math, and science tasks.
 
   * Input price
   * Not available
-  * $2.00 through November 30, 2026.   
-  $4.00 starting December 1, 2026.
+  * $4.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $10.00 through November 30, 2026.   
-  $20.00 starting December 1, 2026.
+  * $20.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.10 through November 30, 2026.   
-  $0.20 starting December 1, 2026.   
+  * $0.20   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -399,22 +384,19 @@ math, and science tasks.
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -436,22 +418,19 @@ math, and science tasks.
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -473,22 +452,19 @@ math, and science tasks.
 
   * Input price
   * Not available
-  * $3.60 through November 30, 2026.   
-  $7.20 starting December 1, 2026.
+  * $7.20
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $18.00 through November 30, 2026.   
-  $36.00 starting December 1, 2026.
+  * $36.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.18 through November 30, 2026.   
-  $0.36 starting December 1, 2026.   
+  * $0.36   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -537,19 +513,19 @@ math, and science tasks.
 
   * Input price
   * Not available
-  * $1.00
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -1022,6 +998,124 @@ window and long-decode generation up to 1M tokens.
   {% /tab %}
 
 {% /tabs %}
+
+## Gemini 4 Live  {% id="gemini-4-live" %}
+
+{% two-column-layout %}
+  {% left-column class="center-vertically" %}
+  *[`gemini-4-live`](/docs/models/gemini-4-live)*
+
+  {% /left-column %}
+
+  {% right-column class="center-vertically right-align" %}
+  {% button href="https://aistudio.google.com/live?model=gemini-4-live" variant="ais" %}
+  Try it in Google AI Studio
+
+  {% /button %}
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+{% hr /%}
+
+Real-time multimodal audio model with fast default responses, optional
+configurable thinking levels, over 2,000 preset voices, and Proactive Video.
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $0.75 (text)    
+    $3.00 or $0.005/min (audio)    
+    $1.00 or $0.002/min (image/video)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $4.50 (text)    
+    $12.00 or $0.018/min (audio)
+
+  ---
+
+  * Grounding with Google Search{% sup %}*{% /sup %}
+  * Supported
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
+    then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+{% /table %}
+
+{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+## Gemini 4 Live Translate  {% id="gemini-4-live-translate" %}
+
+{% two-column-layout %}
+  {% left-column class="center-vertically" %}
+  *[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)*
+
+  {% /left-column %}
+
+  {% right-column class="center-vertically right-align" %}
+  {% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" variant="ais" %}
+  Try it in Google AI Studio
+
+  {% /button %}
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+{% hr /%}
+
+Real-time speech-to-speech translation across more than 70 languages with faster
+startup, instant voice replication, and over 2,000 preset voices.
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $3.50 or $0.0053/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $21.00 or $0.0315/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Billing is based on total input and output audio token
+consumption, calculated at a rate of 25 tokens per second of audio, equating to
+an effective price of approximately $0.0368 per minute.
 
 ## Gemini 3.8 Flash  {% id="gemini-3.8-flash" %}
 
@@ -3626,442 +3720,6 @@ query performed.
 
 {% sup %}****{% /sup %} Can be tested in Google AI Studio.
 
-## Gemini 2.5 Pro  {% id="gemini-2.5-pro" %}
-
-*[`gemini-2.5-pro`](/docs/models/gemini-2.5-pro)*
-
-{% hr /%}
-
-{% callout type="caution" %}
-  Gemini 2.5 Pro (`gemini-2.5-pro`) is
-  [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer
-  available to select in Google AI Studio. Effective December 1, 2026, all API
-  requests to `gemini-2.5-pro` will automatically route to
-  [Gemini 3.8 Flash (`gemini-3.8-flash`)](/docs/models/gemini-3.8-flash) and be
-  billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
-
-{% /callout %}
-
-A Pro model which excels at coding and complex reasoning tasks.
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $1.25, prompts <= 200k tokens    
-  $2.50, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $10.00, prompts <= 200k tokens    
-  $15.00, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.125, prompts <= 200k tokens    
-  $0.25, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * 10,000 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.625, prompts <= 200k tokens    
-  $1.25, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $5.00, prompts <= 200k tokens    
-  $7.50, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.125, prompts <= 200k tokens    
-  $0.25, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.625, prompts <= 200k tokens    
-  $1.25, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $5.00, prompts <= 200k tokens    
-  $7.50, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.125, prompts <= 200k tokens    
-  $0.25, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $2.25, prompts <= 200k tokens    
-  $4.50, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $18.00, prompts <= 200k tokens    
-  $27.00, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.225, prompts <= 200k tokens    
-  $0.45, prompts > 200k    
-  $8.10 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * 10,000 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
-
-## Gemini 2.5 Flash  {% id="gemini-2.5-flash" %}
-
-*[`gemini-2.5-flash`](/docs/models/gemini-2.5-flash)*
-
-{% hr /%}
-
-{% callout type="caution" %}
-  Gemini 2.5 Flash (`gemini-2.5-flash`) is
-  [deprecated](/docs/deprecations#gemini-2.5-flash-models) and is no longer
-  available to select in Google AI Studio. Effective December 1, 2026, all API
-  requests to `gemini-2.5-flash` will automatically route to
-  [Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`)](/docs/models/gemini-3.5-flash-lite)
-  and be billed at
-  [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite).
-
-{% /callout %}
-
-Our first hybrid reasoning model which supports a 1M token context window and
-has thinking budgets.
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $0.30 (text / image / video)    
-  $1.00 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $2.50
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.03 (text / image / video)    
-  $0.1 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.15 (text / image / video)    
-  $0.50 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.25
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.03 (text / image / video)    
-  $0.1 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.15 (text / image / video)    
-  $0.50 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.25
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.03 (text / image / video)    
-  $0.1 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $0.54 (text / image / video)    
-  $1.80 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $4.50
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.054 (text / image / video)    
-  $0.18 (audio)    
-  $1.80 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
-
 ## Gemini 2.5 Flash-Lite  {% id="gemini-2.5-flash-lite" %}
 
 {% two-column-layout %}
@@ -4364,8 +4022,8 @@ audio outputs with better pacing, voice naturalness, verbosity, and mood.
 A native image generation model, optimized for speed, flexibility, and
 contextual understanding.
 
-Text input and output is priced the same as [Gemini 2.5
-Flash](/docs/pricing#gemini-2.5-flash).
+Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and
+Flex, and $4.50 per 1M tokens for Priority).
 
 {% tabs %}
   {% tab title="Standard" %}

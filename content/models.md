@@ -78,7 +78,6 @@ Some models are [passthrough models](#passthrough-models), which don't work whil
 | GLM-5.3 Flash (US-only) | \$0.1875 | \$0.0375 | \$0.625 |
 | DeepSeek V4.1 Flash (US-only) | \$0.375 | \$0.0075 | \$1.50 |
 | DeepSeek V4.1 Flash 1017 (US-only) | \$0.375 | \$0.0075 | \$1.50 |
-| DeepSeek V4 Pro 0813 (US-only) | \$1.65 | \$0.1625 | \$4.95 |
 | MiniMax M3.1 Flash (US-only) | \$0.1875 | \$0.01875 | \$0.75 |
 
 ## Image models
@@ -211,7 +210,6 @@ Use the [speech endpoint](https://docs.together.ai/reference/audio-speech.md) fo
 
 | Organization | Modality | Model name | Model string for API | Pricing |
 | :- | :- | :- | :- | :- |
-| Canopy Labs | Text-to-Speech | Orpheus 3B | canopylabs/orpheus-3b-0.1-ft | \$15.00 per 1M chars |
 | Cartesia | Text-to-Speech | Cartesia Sonic | cartesia/sonic | \$65.00 per 1M chars |
 | Cartesia | Text-to-Speech | Cartesia Sonic 2 | cartesia/sonic-2 | \$65.00 per 1M chars |
 | Cartesia | Text-to-Speech | Cartesia Sonic 3 | cartesia/sonic-3 | \$65.00 per 1M chars |
