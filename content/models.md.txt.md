@@ -58,22 +58,6 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   {% /card %}
 
-  {% card description="Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to Gemini 4 Carbon across complex coding, agentic, math, and science tasks." title="Gemini 4 Argon" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-4-argon**
-  *   *Context* **1M tokens**
-  *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, PDF**
-
-  {% /section %}
-
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-argon" icon="arrow_forward" tooltip="View models" variant="icon-primary" /%}
-
-  {% /section %}
-
-  {% /card %}
-
   {% card description="Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video." title="Gemini 4 Live" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model code* **gemini-4-live**
@@ -110,6 +94,21 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
 ## All Gemini 4 models  {% id="all-gemini-4-models" %}
 
+{% callout type="caution" %}
+  `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models). Effective
+  December 15, 2026, it will no longer be available to select in Google AI
+  Studio. API requests to `gemini-4-argon` will automatically route to
+  [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
+  [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Update your model string
+  to `gemini-4-carbon`, or use [`gemini-4-neon`](/docs/models/gemini-4-neon) for
+  faster responses. Review the
+  [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+  or the
+  [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
+  before December 15, 2026.
+
+{% /callout %}
+
 {% table variant="model" %}
   * Model
   * Endpoint
@@ -131,7 +130,7 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   ---
 
-  * [Gemini 4 Argon](/docs/models/gemini-4-argon)
+  * [Gemini 4 Argon](/docs/models/gemini-4-argon) (Deprecated)
   * `gemini-4-argon`
 
   ---

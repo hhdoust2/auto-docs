@@ -53,6 +53,7 @@ Some models are [passthrough models](#passthrough-models), which don't work whil
 | Qwen | Qwen4 Max | Qwen/Qwen4-Max | 1000000 | \$1.50 | \$0.075 | \$4.50 | - | Yes | Yes |
 | Reflection | Beam 1.0 501B A23B | reflection/Beam-1.0-501B-A23B | 1048576 | \$0.40 | \$0.04 | \$1.20 | NVFP4 | Yes | Yes |
 | Ricursive | Ripple 65B Preview | ricursive-ai/Ripple-65B-Preview | 131072 | \$0.20 | \$0.02 | \$0.60 | NVFP4 | Yes | Yes |
+| StepFun | StepFun Step 5 | stepfun-ai/Step-5 | 1048576 | \$1.00 | \$0.10 | \$2.70 | NVFP4 | Yes | - |
 | Tencent | Hy4 | tencent/Hy4 | 1048576 | \$0.834 | \$0.042 | \$2.501 | NVFP4 | Yes | Yes |
 | Thinking Machines | Inkling 2 Small | thinkingmachines/Inkling-2-Small | 1048576 | \$0.30 | \$0.03 | \$1.00 | NVFP4 | Yes | Yes |
 | Z.ai | GLM-5.2 | zai-org/GLM-5.2 | 1048575 | \$1.40 | \$0.26 | \$4.40 | FP4 | Yes | Yes |
@@ -165,6 +166,7 @@ If you're not sure which vision model to use, start with **Qwen3.5 9B** (`Qwen/Q
 | NVIDIA | NVIDIA Nemotron 3.5 Super VL | nvidia/NVIDIA-Nemotron-3.5-Super-VL | 262144 | \$0.15 | \$0.50 |
 | Qwen | Qwen3.5 9B | Qwen/Qwen3.5-9B | 262144 | \$0.17 | \$0.25 |
 | Qwen | Qwen4 Max | Qwen/Qwen4-Max | 1000000 | \$1.50 | \$4.50 |
+| StepFun | StepFun Step 5 | stepfun-ai/Step-5 | 1048576 | \$1.00 | \$2.70 |
 | Tencent | Hy4 | tencent/Hy4 | 1048576 | \$0.834 | \$2.501 |
 | Thinking Machines | Inkling 2 Small | thinkingmachines/Inkling-2-Small | 1048576 | \$0.30 | \$1.00 |
 
