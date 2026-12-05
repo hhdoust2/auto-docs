@@ -51,7 +51,6 @@ Some models are [passthrough models](#passthrough-models), which don't work whil
 | Qwen | Qwen3.7 Plus | Qwen/Qwen3.7-Plus | 1000000 | \$0.32 | - | \$1.28 | - | Yes | Yes |
 | Qwen | Qwen3.8 Flash | Qwen/Qwen3.8-Flash | 1000000 | \$0.15 | - | \$0.47 | - | Yes | Yes |
 | Qwen | Qwen4 Max | Qwen/Qwen4-Max | 1000000 | \$1.50 | \$0.075 | \$4.50 | - | Yes | Yes |
-| Reflection | Beam 1.0 501B A23B | reflection/Beam-1.0-501B-A23B | 1048576 | \$0.40 | \$0.04 | \$1.20 | NVFP4 | Yes | Yes |
 | Ricursive | Ripple 65B Preview | ricursive-ai/Ripple-65B-Preview | 131072 | \$0.20 | \$0.02 | \$0.60 | NVFP4 | Yes | Yes |
 | StepFun | StepFun Step 5 | stepfun-ai/Step-5 | 1048576 | \$1.00 | \$0.10 | \$2.70 | NVFP4 | Yes | - |
 | Tencent | Hy4 | tencent/Hy4 | 1048576 | \$0.834 | \$0.042 | \$2.501 | NVFP4 | Yes | Yes |

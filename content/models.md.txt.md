@@ -15,7 +15,7 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   *   *Model code* **gemini-4-carbon**
   *   *Context* **1M tokens**
   *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, PDF**
+  *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
   {% /section %}
 
@@ -31,7 +31,7 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   *   *Model code* **gemini-4-neon**
   *   *Context* **1M tokens**
   *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, PDF**
+  *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
   {% /section %}
 
@@ -47,7 +47,7 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   *   *Model code* **gemini-4-hydrogen**
   *   *Context* **1M tokens**
   *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, PDF**
+  *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
   {% /section %}
 
