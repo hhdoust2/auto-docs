@@ -6,7 +6,9 @@
 
 # Models
 
-Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to compare reasoning depth, speed, and cost across Gemini models, or see [Latest Gemini models](/docs/latest-model).
+Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to
+compare reasoning depth, speed, and cost across Gemini models, or see
+[Latest Gemini models](/docs/latest-model).
 
 ## Gemini 4  {% id="gemini-4" %}
 
@@ -164,7 +166,9 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   {% card badge="Stable" description="Frontier-class performance rivaling larger models at a fraction of the cost." href="/docs/models/gemini-3.1-flash-lite" icon="bolt" title="Gemini 3.1 Flash-Lite" variant="model" /%}
 
-  {% card badge="New" description="High-efficiency image generation and editing model with improved visual quality, typography, and multi-turn consistency." href="/docs/models/gemini-nano-banana-2.1" icon="banana_spark" title="Nano Banana 2.1" variant="model" /%}
+  {% card badge="New" description="Image generation and editing model with native alpha transparency, layer decomposition, and object segmentation across 1K, 2K, 4K, and 8K resolutions." href="/docs/models/gemini-nano-banana-3" icon="banana_spark" title="Nano Banana 3" variant="model" /%}
+
+  {% card badge="Stable" description="High-efficiency image generation and editing model with improved visual quality, typography, and multi-turn consistency." href="/docs/models/gemini-nano-banana-2.1" icon="banana_spark" title="Nano Banana 2.1" variant="model" /%}
 
   {% card badge="Stable" description="Powerful, high-efficiency image generation and editing, optimized for speed and high-volume use cases." href="/docs/models/gemini-3.1-flash-image" icon="banana_spark" title="Nano Banana 2" variant="model" /%}
 
@@ -236,6 +240,11 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
   ---
 
+  * [Nano Banana 3](/docs/models/gemini-nano-banana-3)
+  * `gemini-nano-banana-3`
+
+  ---
+
   * [Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1)
   * `gemini-nano-banana-2.1`
 
@@ -295,12 +304,14 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 ## Gemini 2.5 Flash  {% id="gemini-25-flash" %}
 
 {% callout type="caution" %}
-  `gemini-2.5-flash` is [deprecated](/docs/deprecations#gemini-2.5-flash-models)
-  and no longer available to select in Google AI Studio. API requests to
-  `gemini-2.5-flash` automatically route to its replacement,
+   `gemini-2.5-flash` is
+  [deprecated](/docs/deprecations#gemini-2.5-flash-models) and no longer available
+  to select in Google AI Studio. API requests to `gemini-2.5-flash` automatically
+  route to its replacement,
   [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite). Update your model
   string to `gemini-3.5-flash-lite` and review the
   [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite).
+  
 
 {% /callout %}
 
@@ -334,12 +345,12 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 ## Gemini 2.5 Flash-Lite  {% id="gemini-25-flash-lite" %}
 
 {% callout type="note" %}
-  To ensure reliable performance for everyone, we are limiting access to the 2.5
-  models to users who have actively used them in the past. `gemini-2.5-flash-lite`
-  is not deprecated and will continue to be served until further notice through
-  the API. For any new projects, use our latest models: Gemini 4 Hydrogen or 3.5
-  Flash-Lite. This helps us maintain sufficient capacity for both ongoing legacy
-  workflows and new applications.
+   To ensure reliable performance for everyone, we are
+  limiting access to the 2.5 models to users who have actively used them in the
+  past. `gemini-2.5-flash-lite` is not deprecated and will continue to be served
+  until further notice through the API. For any new projects, use our latest
+  models: Gemini 4 Hydrogen or 3.5 Flash-Lite. This helps us maintain sufficient
+  capacity for both ongoing legacy workflows and new applications. 
 
 {% /callout %}
 
@@ -358,12 +369,13 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 ## Gemini 2.5 Pro  {% id="gemini-25-pro" %}
 
 {% callout type="caution" %}
-  `gemini-2.5-pro` is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and
-  no longer available to select in Google AI Studio. API requests to
-  `gemini-2.5-pro` automatically route to its replacement,
-  [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash). Update your model string to
-  `gemini-3.8-flash` and review the
+   `gemini-2.5-pro` is
+  [deprecated](/docs/deprecations#gemini-2.5-pro-models) and no longer available
+  to select in Google AI Studio. API requests to `gemini-2.5-pro` automatically
+  route to its replacement, [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash).
+  Update your model string to `gemini-3.8-flash` and review the
   [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
+  
 
 {% /callout %}
 
@@ -481,6 +493,14 @@ already be listed in other sections*
 
   ---
 
+  * [Nano Banana 3](/docs/models/gemini-nano-banana-3)
+  * Image generation and editing model with native alpha transparency, layer
+    decomposition, and object segmentation across 1K, 2K, 4K, and 8K
+    resolutions.
+  * `gemini-nano-banana-3`
+
+  ---
+
   * [Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1)
   * High-efficiency image generation and editing model with improved visual
     quality, typography, and multi-turn consistency.
@@ -542,6 +562,22 @@ already be listed in other sections*
 *This section contains all music generation models, including ones that may
 already be listed in other sections*
 
+{% callout type="caution" %}
+  `lyria-realtime-exp` and the [Live Music API](/api-reference/live-music)
+  (`BidiGenerateMusic` endpoint) are
+  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
+  December 15, 2026. Starting on that date, `lyria-realtime-exp` will no longer be
+  available in the Gemini API or Google AI Studio. API requests to
+  `lyria-realtime-exp` will fail and won't reroute automatically.
+
+  Remove or disable calls to `lyria-realtime-exp` and the Live Music API before
+  December 15, 2026. For non-real-time music generation, use the
+  [`lyria-3.5`](/docs/models/lyria-3.5) or
+  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
+  [Generate music with Lyria 3.5](/docs/music-generation).
+
+{% /callout %}
+
 {% table variant="model" %}
   * Model
   * Description
@@ -569,9 +605,9 @@ already be listed in other sections*
 
   ---
 
-  * [Lyria RealTime](/docs/models/lyria-realtime-exp)
-  * High-fidelity music generation model providing granular creative control and
-    real-time streaming capabilities.
+  * [Lyria RealTime](/docs/models/lyria-realtime-exp) (Deprecated)
+  * Deprecated experimental real-time streaming music generation model. This
+    model will shut down on December 15, 2026, with no automatic rerouting.
   * `lyria-realtime-exp`
 {% /table %}
 
@@ -645,8 +681,9 @@ already be listed in other sections*
 ## Previous models  {% id="previous-models" %}
 
 {% callout type="warning" %}
-  These models are [deprecated](/docs/deprecations) and will be shut down soon;
-  migrate to newer models to prevent service interruptions.
+   These models are [deprecated](/docs/deprecations)
+  and will be shut down soon; migrate to newer models to prevent service
+  interruptions. 
 
 {% /callout %}
 
@@ -707,9 +744,10 @@ Gemini models are available in either *stable*, *preview*, *latest*, or
 *experimental* versions.
 
 {% callout type="note" %}
-  Note: The following list refers to the model string naming convention as of
-  September, 2025. Models released prior to that may have different naming
-  conventions. Refer to the exact model string if you are using an older model.
+   Note: The following list refers to the model string
+  naming convention as of September, 2025. Models released prior to that may have
+  different naming conventions. Refer to the exact model string if you are using
+  an older model. 
 
 {% /callout %}
 
@@ -749,6 +787,6 @@ subject to change.
 
 ## Model deprecations  {% id="model-deprecations" %}
 
-For information about model deprecations, visit the [Gemini
-deprecations](/docs/deprecations) page.
+For information about model deprecations, visit the
+[Gemini deprecations](/docs/deprecations) page.
 

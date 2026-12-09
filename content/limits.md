@@ -440,7 +440,7 @@ Rate limits govern how many requests you can make. There are a few rate limits t
 
 The `free_model_daily_requests` field in the `GET /api/v1/key` response above reports the daily counter and ceiling that gate your free-model requests when these limits apply to your account. Accounts and endpoints exempt from free-model limits, and BYOK requests, are not gated by it, so `remaining` reflects the tier policy rather than an enforced ceiling for them. The per-minute limit is not reported there. The `limit` tier is selected by all-time credits purchased, independently of `is_free_tier`. To absorb rounding and top-up fees, the higher daily ceiling is granted starting one credit below the table's threshold (currently 9 credits); an account that has purchased fewer credits than that reports `is_free_tier: false` together with the lower daily ceiling.
 
-2. **Key-management limits**: Creating, updating, and deleting API keys with a [management key](https://openrouter.ai/docs/guides/overview/auth/management-api-keys.md) count toward a daily limit for your account or organization. The limit is 10,000 requests per day by default, and it resets at 00:00 UTC.
+2. **Key-management limits**: Creating, updating, and deleting API keys with a [management key](https://openrouter.ai/docs/guides/overview/auth/management-api-keys) count toward a daily limit for your account or organization. The limit is 10,000 requests per day by default, and it resets at 00:00 UTC.
 
    * `POST /api/v1/keys`, `PATCH /api/v1/keys/{hash}` (including disabling a key), and `DELETE /api/v1/keys/{hash}` all count toward the same limit. A request counts even if it then fails, for example with a 404 for an unknown key.
    * Reading keys, usage, or credits doesn't count toward it.
