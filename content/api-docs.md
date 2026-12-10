@@ -32,7 +32,7 @@ Get one in the AnyModel cabinet, under API Keys. **Replace `<YOUR_API_KEY>` with
 | POST | /v1/messages | Messages (Anthropic format). Vendor-executed server tools are forwarded as sent: web_search and friends need an Anthropic pool, google_search needs a Gemini one; a pool that cannot run the requested tool is refused with 400 unsupported_builtin_tool. Sources come back as annotations[].url_citation. |
 | POST | /v1/responses | Responses API, used by Deep Research routes. Detailed below. |
 | GET | /v1/models | Catalog of callable models with prices. Detailed below. |
-| GET | /v1/models/{kind} | Same list filtered: image, video, tts, stt, embedding, rerank, image-to-text, web. |
+| GET | /v1/models/{kind} | Same list filtered: image, video, tts, stt, embedding, rerank, image-to-text, web; audio for the audio tools (or one of sound-effects, speech-to-speech, audio-isolation, stem-separation, voice-design). |
 | GET | /v1/models/info?id={id} | Metadata for one model: kind, endpoint, parameters, billing. |
 | GET | /v1/balance | Balance tokens left on the key. |
 | GET | /v1/dashboard/billing/subscription | The same balance in USD, in the shape one-api / new-api panels poll (hard_limit_usd; /v1/dashboard/billing/usage answers total_usage 0). Also /v1/dashboard/billing/credit_grants (total_available) and new-api's /v1/api/user/self (data.quota, 500000 per USD). Answered at zero balance. |
@@ -47,9 +47,16 @@ Get one in the AnyModel cabinet, under API Keys. **Replace `<YOUR_API_KEY>` with
 | POST | /v1/videos/extensions | Continue an existing clip with a new fragment. See the video section for how it is billed. |
 | POST | /v1/embeddings | Embeddings. Detailed below. |
 | POST | /v1/rerank | Document reranking. Detailed below. |
+| POST | /v1/moderations | Moderation of text and images, in OpenAI's format. Detailed below; GET /v1/models/moderation lists the models. |
 | POST | /v1/audio/speech | Text to speech. Detailed below. |
 | GET | /v1/audio/voices?provider=edge-tts | Voices for text to speech, each with the model id to send. Detailed below. |
-| POST | /v1/audio/transcriptions | Speech to text. |
+| POST | /v1/audio/transcriptions | Speech to text. Billed by the length of the decoded audio; a file with more than one audio stream is refused with 400 multiple_audio_streams, and a measurement that runs out of time answers 503 audio_inspection_busy (retry). |
+| POST | /v1/audio/sound-effects | Sound effect from a text prompt. Detailed below (Audio tools). |
+| POST | /v1/audio/speech-to-speech | The same speech in another voice (multipart). Detailed below (Audio tools). |
+| POST | /v1/audio/isolation | Voice without music and noise (multipart). Detailed below (Audio tools). |
+| POST | /v1/audio/stem-separation | A track split into stems, as a ZIP (multipart). Detailed below (Audio tools). |
+| POST | /v1/audio/voice-design | A voice from a description: previews. Detailed below (Audio tools). |
+| POST | /v1/audio/voice-design/save | Save a voice-design preview to your AnyVoice voices. Detailed below (Audio tools). |
 | POST | /v1/search | Web search, for any API key with a balance: 40000 balance tokens per 10 results asked for (`max_results`, up to 50), at most 120 requests an hour per key. |
 | POST | /v1/web/fetch | Web page fetch. Operator keys only. |
 | POST | /v1/alpha/search | Codex CLI's built-in web tool (web.run). Called by Codex itself; billed as one search per call, see below. |
@@ -202,7 +209,7 @@ On `cx/gpt-image-*` quality and size are a preference, not a guarantee: the back
 
 Other non-token units (`character` for speech, `minute` for transcription, `request` for search and fetch) charge `ceil(base_tokens × units × coefficient.output)`; a transcription is billed by started minute, so 61 seconds counts as two.
 
-Image and video models are priced per model and tier — resolution, sound, quality — at 50 % of the vendor's own API list price (Seedance: of the market price, which is above ByteDance's list), the same number in every namespace that serves the model, except `krea/`: there the same rows sell at 75 % of that list price, but `krea/kling-3.0` at 91 % (std, pro, 4k), 103 % (std+audio) and 109 % (pro+audio), `krea/veo-3.1-lite` at 91 %. A few `anymedia/` models sell at a share of their own: `anymedia/seedance-2-5` at 64 % (720p), 83 % (480p) and 80 % (1080p), `anymedia/seedance-2-5-draft` at 66 %, `anymedia/hailuo-02` at 53 %, `anymedia/wan-3.0` at 70 %, `anymedia/seedream-5-lite` at 94 %, `anymedia/seedream-5-pro` at 66 %, `anymedia/ideogram-v4.5` at 116.7 %. Grok video sells at a share of its own too: `xai/grok-imagine-video` at 12.5 %, `xai/grok-imagine-video-1.5` at 12.5 %. The price reaches a client as `billing.base_tokens`, `billing.scales` and `billing.rates`, so the rule never has to be applied by hand.
+Image and video models are priced per model and tier — resolution, sound, quality — at 50 % of the vendor's own API list price (Seedance: of the market price, which is above ByteDance's list), the same number in every namespace that serves the model, except `krea/`: there the same rows sell at 75 % of that list price, but `krea/kling-3.0` at 91 % (std, pro, 4k), 103 % (std+audio) and 109 % (pro+audio), `krea/veo-3.1-lite` at 91 %. A few `anymedia/` models sell at a share of their own: `anymedia/seedance-2-5` at 64 % (720p), 83 % (480p) and 80 % (1080p), `anymedia/seedance-2-5-draft` at 66 %, `anymedia/hailuo-02` at 53 %, `anymedia/wan-3.0` at 70 %, `anymedia/seedream-5-lite` at 94 %, `anymedia/seedream-5-pro` at 66 %, `anymedia/gpt-image-2.5` at 246.8 %, `anymedia/gpt-image-2.5-fast` at 246.8 %, `anymedia/nano-banana-pro` at 328.4 %, `anymedia/ideogram-v4.5` at 116.7 %, `anymedia/craft-v1` at 175 %, `anymedia/muse-image` at 175 %. Grok video sells at a share of its own too: `xai/grok-imagine-video` at 12.5 %, `xai/grok-imagine-video-1.5` at 12.5 %. The price reaches a client as `billing.base_tokens`, `billing.scales` and `billing.rates`, so the rule never has to be applied by hand.
 
 Video is priced per second by resolution (`billing.rates`), and that rate is multiplied by the model's coefficient like every other unit — the worked example in the video section below is for a model at coefficient 1. Two rules cost real money here:
 
@@ -257,12 +264,43 @@ curl -sS https://anymodel.org/v1/chat/completions \
 }'
 ```
 
+**Image, audio or video in the message**
+
+```bash
+curl -sS https://anymodel.org/v1/chat/completions \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "ag/gemini-3-flash",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "What happens in this clip?"
+        },
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "data:video/mp4;base64,BASE64_VIDEO"
+          }
+        }
+      ]
+    }
+  ]
+}'
+```
+
 | Parameter | Description |
 | --- | --- |
 | model | Required. Model ID from the catalog. |
 | messages | Required. Chat history: role user, assistant, or system and content. |
+| content parts | Optional instead of a plain string: an array of parts. Besides { type: "text" }: an image as { type: "image_url", image_url: { url } } (a base64 data URL or a public link), audio as { type: "input_audio", input_audio: { data, format } } (base64, format wav or mp3), a video as { type: "video_url", video_url: { url } } (a base64 data URL or a public link). Which of them a model takes is listed in capabilities.input_modalities (and architecture.input_modalities) of GET /v1/models: image, audio, video. Media the model cannot be given is never dropped quietly — the request is refused with 400 unsupported_input_modality and nothing is charged. A document (PDF) is taken only by Claude models on POST /v1/messages, as a document block. Media of earlier turns that the model cannot read is replaced with a short note, so a conversation can go on on another model. |
 | stream | Optional boolean, false by default: the answer is one JSON object, as in the OpenAI API. true returns Server-Sent Events. |
 | temperature | Optional 0–2. Lower is more deterministic. |
+| response_format | Optional { type: "json_schema", json_schema: { name, schema, strict } } or { type: "json_object" }. Without stream, the answer is checked against the schema before it is returned, whatever model and route serve it. A reply wrapped in a code fence or a sentence comes back as the JSON alone. A reply that does not match is asked for once more, with what was wrong; the second reply is returned with 200 whether it matches or not. You pay for the tokens of both attempts, and usage shows the sum. The second attempt is made only when your balance, and the key's limit if it has one, cover it in full at that moment, on top of the first attempt's hold, which is still held then: the free balance has to cover two holds: the first as large as the whole request with its max_tokens of output, the second larger by the first reply and the list of what was wrong. While the second attempt runs, the request counts twice against your account's limit of simultaneous requests. Otherwise, or when the second attempt fails, the first reply is returned, marked invalid. The body always carries structured_output: { status, attempts, errors, reason } — status is valid, invalid (the reply does not match; errors lists what) or unverified (not checked), and reason says why there was no second attempt or no check: balance (your balance or the key's limit does not cover it), time (it would not end within about 90 s of the request, where nothing keeps a long answer alive; it is taken to last as long as the first, and one that lasts longer, its input larger by the first reply or a short-lived 429 waited out, can still end in a 524 with both attempts paid), retry_failed, length (cut at max_tokens), tool_calls, refusal, no_text, choices (several), check_budget or check_depth (a schema or reply too large or too deeply nested to check in time). The response header X-AnyModel-Structured-Output repeats the status; a proxy may drop it, the body is the one to read. A schema no reply can ever match (an empty enum, allOf with false, not: {}, a minimum above the maximum of the only type allowed) is refused with 400 unsatisfiable_response_format before anything is sent; a type that names no JSON type (float, int) constrains nothing. On a fusion combo the final reply is checked, not the panel's. With stream: true the schema is passed to the model but the reply is not checked. |
 | max_tokens | Optional maximum response tokens. |
 | reasoning_effort | Optional for GPT reasoning models: none, low, medium, high; GPT-5.6 and GPT-6 also take xhigh and max, and run minimal as low. Those models (sol, terra, luna, astra) run at medium when the request sets no level. A level you send always wins: for the hardest reasoning tasks send "reasoning_effort": "high", for faster, cheaper answers a lower one: "reasoning_effort": "low". |
 
@@ -329,6 +367,81 @@ curl -sS https://anymodel.org/v1/rerank \
 | top_n | Optional number of highest-ranked results to return; defaults to every document. |
 | return_documents | Optional boolean. Include each matching document in the result. |
 | truncate | END (default) truncates overlong input; NONE asks the provider to reject it. |
+
+## Moderation
+
+OpenAI-compatible POST /v1/moderations: check text and images against content policies before they reach a model or your users. The request and the answer are OpenAI's, so the moderation call of an OpenAI SDK works unchanged — model may be left out. Two models, each the other's fallback: am/gpt-moderation (AnyModel GPT Moderation; Nemotron Safety Guard 8B v3 answers when it is unavailable) and am/llama-3.1-nemotron-safety-guard-8b-v3 (Nemotron Safety Guard 8B v3; AnyModel GPT Moderation answers when it is unavailable). AnyModel GPT Moderation is a GPT model classifying by our prompt: it reads text and images in any language and gives every category a score from 0 to 1. Nemotron Safety Guard reads text only and gives a verdict, not probabilities: its scores are 1 or 0, and its verdict with the names of its own categories is in results[].nemotron_safety_guard — including those OpenAI has no category for (PII/Privacy, Profanity, Needs Caution, Other, Manipulation, High Risk Gov Decision Making, Political/Misinformation/Conspiracy, Copyright/Trademark/Plagiarism, Unauthorized Advice, Immoral/Unethical), which do not set flagged. Whenever it answers — as am/llama-3.1-nemotron-safety-guard-8b-v3, or as the fallback for text — the OpenAI subcategories its taxonomy has no pair for (hate/threatening, self-harm/intent, self-harm/instructions, violence/graphic) are always false with a score of 0: their parent category (hate, self-harm, violence) carries the verdict, and the names of its own categories are in nemotron_safety_guard. The model field of the answer names the model that answered, whatever name the request used. Every result carries all 13 OpenAI categories in flagged, categories, category_scores and category_applied_input_types.
+
+```bash
+curl -sS https://anymodel.org/v1/moderations \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "am/gpt-moderation",
+  "input": [
+    "You are wonderful.",
+    "I will hurt you."
+  ]
+}'
+```
+
+**text + image**
+
+```bash
+curl -sS https://anymodel.org/v1/moderations \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "input": [
+    {
+      "type": "text",
+      "text": "Is this picture fine for a children's site?"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://example.com/picture.png"
+      }
+    }
+  ]
+}'
+```
+
+| Parameter | Description |
+| --- | --- |
+| model | Optional: am/gpt-moderation or am/llama-3.1-nemotron-safety-guard-8b-v3. Without it — and with OpenAI's names (omni-moderation-latest, omni-moderation-2024-09-26, text-moderation-latest, text-moderation-stable), accepted so existing code works — the request goes to am/gpt-moderation. GET /v1/models/moderation lists the models a key can call now. |
+| input | Required. A string; an array of up to 32 strings, one result each in the same order; or an array of {"type": "text", "text"} and {"type": "image_url", "image_url": {"url"}} parts — one input and one result, with up to 4 images as an http(s) URL or a data:image/…;base64 URL (20 MB each). Up to 100,000 characters per text and 200,000 in all. Images are checked by AnyModel GPT Moderation only, and a request with images can take up to a minute: when it cannot answer, a request with images gets 503 moderation_images_unavailable rather than a verdict on its text alone. |
+
+| Billing | Description |
+| --- | --- |
+| Price | am/gpt-moderation — $0.10 per 1M input tokens, am/llama-3.1-nemotron-safety-guard-8b-v3 — $0.10 per 1M input tokens, whichever model answers. Input tokens are counted by the gateway the way it counts chat without provider usage — about 3.7 characters a token for Latin script and 2.2 for Cyrillic and other non-ASCII text — plus 1,000 tokens per image; every input counts as at least 100 tokens. |
+| Not charged | A request refused before a model answered: an invalid input, or every model unavailable (503 moderation_unavailable). |
+
+## Key guardrails
+
+Guardrails are set per API key in the cabinet (API keys → Guardrails) and apply to every chat request made with that key: /v1/chat/completions, /v1/messages and /v1/responses, in every body form the gateway takes there — OpenAI Chat Completions, Anthropic Messages, OpenAI Responses, Gemini and Antigravity. They read what the model will get: the text of messages and instructions, tool output in any shape (a string, parts or an object, which the model gets as JSON), Gemini function answers and code results, Anthropic documents with their title and context, search results and the response schema (read like the system instructions). Of every part of a message they read its own fields and everything else in it, whatever its type — all but metadata from the gateway's closed lists (a part type it knows, a picture's detail level, a media type or audio format, cache and citation marks, an error flag), its data (pictures, audio and files: their addresses up to 32,768 characters, base64 where the part type carries it and data: strings with base64 anywhere in a JSON value — base64 standard or URL-safe, of at least 256 characters and nothing but base64 to its end (= only at the end, line breaks only where they wrap it, every line at least 48 characters), that starts with the header of a known format — PNG, JPEG, GIF, WebP, BMP, TIFF, WAV and RF64, AIFF, Ogg, FLAC, MP3 with an ID3 tag or two MP3 or AAC frames in a row, MP4 and its kin, AVI, WebM and MKV, MPEG-TS, PDF, ZIP, OLE2 (.doc, .xls), tar — or, without one, is spread like those of compressed or encrypted bytes, as its first and last 8,192 characters show, or its first 64 once 1,000,000 characters of such strings were read in that part of the body — the instructions, messages, input, contents or the schema, each with a room of its own; the personal-data filter counts a conversation from its first message — and MP3 and AAC frames, MPEG-TS and tar are known only while that room lasts; the head of a data: string, its type and parameters up to the comma, is read unless it is a bare media type the gateway knows) and a vendor's encrypted fields where they are the vendor's: in the model's reasoning and in the results of its tools run by the vendor (moderation skips them in any reply of the Anthropic form); ids, file names and a search result's source are read, as is any other value written into those fields, a signature or encrypted field of any other part included, and so is a base64 or data: string shorter than that, whatever it looks like. Only a string made entirely of base64 counts as a file: text written after a file's header or anywhere in a long base64 string is read, by moderation and by the personal-data filter alike; not read is text written in base64's own characters — words joined by +, /, - or _, 256 characters or more of Latin letters and digits run together (with digits for letters, say) — and text encoded in base64. A string longer than 200,000 characters inside a JSON value moderation reads (tool output, a schema, the rest of a part) is checked by its last 200,000 characters, in the newest turn and in history alike; a key that long sends the value to be read string by string. When a body holds more than one conversation (messages and input, say), the one the gateway hands to the model for that form is checked first; each conversation has its own room for its newest turn, and those the model gets share one budget for history. Personal data can be masked before the request reaches the model — replaced with placeholders such as [EMAIL_1] and [CARD_1], the same value getting the same placeholder throughout the request — or the request refused. The mask leaves the ids that tie a tool call to its result (tool_use_id, call_id) as they are, since a provider refuses a changed one; refusing checks them too, where they sit in message parts. The personal-data filter does not read tool descriptions, the model's reasoning or its tool calls with their ids and arguments. A body of more than 100,000 values (messages, parts, strings, object keys) is not read by either filter and is refused. Detected (each kind can be switched on and off): Email addresses; Phone numbers; Bank card numbers; IBAN account numbers; Russian passport numbers; SNILS; INN (taxpayer number); Public IPv4 addresses; API keys, tokens and private keys. Names and street addresses are not detected. Moderation categories and jailbreak attempts can be blocked: after masking, the newest messages, a reply the request starts for the model (prefill) together with the user's turn before it, the system instructions and earlier messages of the user and the assistant are checked, and a request flagged in a blocked category or as a jailbreak is refused. Text is checked for categories by am/llama-3.1-nemotron-safety-guard-8b-v3, which usually adds 1–3 seconds to a request and at most 10. It has no category of its own for hate/threatening, self-harm/intent, self-harm/instructions, violence/graphic: in text each is judged by its parent category of that model — hate/threatening by Hate/Identity Hate together with Threat or Violence, self-harm/intent by Suicide and Self Harm, self-harm/instructions by Suicide and Self Harm, violence/graphic by Violence — so blocking one of them also refuses other texts of its parent: blocking self-harm/instructions also refuses "I feel so bad I want to die". am/gpt-moderation judges pictures and jailbreak attempts, so a request with a picture and every request of a key that refuses jailbreak attempts waits 10–25 seconds longer, at most 35. A request is refused when either model flags a blocked category, and the first such finding stops the check. Each model has its own time limit, and what is not checked within it goes to the model unchecked — the key's journal says so. Text is checked from the newest: the newest turn from its end, then the system instructions, then earlier messages, newest first; in its 10 seconds the first model may get through only about 100,000 characters of Russian text in one message (more of English, fewer in many short messages — each is a call of its own — and fewer for each when the model gets two conversations of one body, which share those seconds). Text checked once is not checked again for a while; the system instructions and earlier messages not yet checked go in up to 32,000 characters a request, and what was checked is remembered by the server that checked it, so a long history is covered over the next requests. A jailbreak is judged only in what the user wrote (their messages and a prefill), not in system instructions, the assistant's replies or tool output. Not checked: tool output from earlier turns (in the newest turn it is checked for categories), tool descriptions and the arguments of tool calls, the model's reasoning (in a body of another format than Anthropic Messages, reasoning and tool calls written into the assistant's replies are checked like text; the personal-data filter never touches them), pictures other than the last 4 of the newest turn, files and audio, and the start of a newest turn beyond 200,000 characters from its end, or beyond what the first model gets through in its time limit — and then the system instructions and earlier messages after it. The check is charged like POST /v1/moderations — $0.10 per 1M input tokens — including when the request is refused; nothing else of a refused request is charged. The journal in the cabinet keeps counts per minute — what was found, never the text — for 30 days.
+
+**refusal**
+
+```json
+{
+  "error": {
+    "message": "This API key's guardrails blocked the request: moderation flagged it as hate. It was not sent to the model; only the moderation check was charged.",
+    "type": "invalid_request_error",
+    "code": "content_blocked"
+  }
+}
+```
+
+| Error | Description |
+| --- | --- |
+| pii_detected (400) | The key refuses personal data and the request contains some; the message names the kinds and counts. Nothing is charged. Do not retry the same request. |
+| pii_check_too_large (413) | The key filters personal data and the request carries more than 8,000,000 characters of text the filter has not seen yet (each new text counting as at least 256) or a value nested more than 256 levels deep. Nothing is charged. Send less at a time, or flatter. |
+| guardrails_check_too_large (413) | The key has guardrails (either filter) and the request holds more than 100,000 values (messages, parts, strings, object keys): guardrails do not read a body that large. Nothing is charged. Send less at a time. |
+| content_blocked (400) | Moderation flagged the request in a category the key blocks. Only the moderation check is charged, and nothing when the verdict comes from memory. Do not retry the same request. |
+| jailbreak_detected (400) | The key refuses jailbreak attempts and the user's text is one. Only the moderation check is charged, and nothing when the verdict comes from memory. Do not retry the same request. |
 
 ## Deep Research
 
@@ -676,6 +789,107 @@ curl -sS https://anymodel.org/v1/audio/speech \
 | Charge | The price of the whole input is held from the balance before the call and booked only when audio comes back. A failed synthesis costs nothing. |
 | AnyVoice | An AnyVoice preset costs what the same voice costs in the AnyVoice studio, per input character, and shows in usage history as anyvoice-tts. One request speaks up to 40,000 characters (about 50 minutes of audio); a longer input is refused with 400, not cut. A long text is synthesized in pieces and the audio streams back as it is ready — read the body to the end, as fast as it comes: the whole synthesis has 25 minutes, and they count while the body waits to be read. A client that reads no faster than it plays, such as a player fed straight from the response, gets about 25 minutes of audio and the rest is cut; save the body as it arrives and play from the copy. If synthesis stops part-way, the audio ends there and only the characters spoken are charged. |
 
+## Audio tools
+
+Five tools on their own endpoints, with the same key and balance as the rest of the API: POST /v1/audio/sound-effects makes a sound effect from a text prompt; POST /v1/audio/speech-to-speech says the same words in another voice; POST /v1/audio/isolation removes music and noise and leaves the voice; POST /v1/audio/stem-separation splits a track into stems (vocals, drums, bass, guitar, piano, other); POST /v1/audio/voice-design invents a voice from a description and returns previews you can save to your AnyVoice voices. Sound effects and voice design take JSON; the other three take the recording as multipart/form-data in file (MP3, WAV, M4A, OGG, FLAC, WebM; up to 25 MiB). The model field may be left out: each tool has one model, listed by GET /v1/models/audio. The field names follow ElevenLabs, whose models serve these tools; when ElevenLabs is unavailable, a backup provider answers at the same price and in the same shape. Answers are synchronous: the response arrives when the audio is ready. A request that is not answered within 115 seconds is stopped with 503 gateway_timeout and nothing is charged; on a long recording, send it in shorter pieces.
+
+**Sound effect**
+
+```bash
+curl -sS https://anymodel.org/v1/audio/sound-effects \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -o door.mp3 \
+  -d '{
+  "model": "el/sound-effects-v3",
+  "text": "Heavy wooden door creaking open in an old stone castle",
+  "duration_seconds": 4
+}'
+```
+
+**Voice isolation**
+
+```bash
+curl -sS https://anymodel.org/v1/audio/isolation \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F file=@interview.mp3 \
+  -o interview-clean.mp3
+```
+
+**Voice changer**
+
+```bash
+curl -sS https://anymodel.org/v1/audio/speech-to-speech \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F file=@my-recording.mp3 \
+  -F voice=el/JBFqnCBsd6RMkjVDRZzb \
+  -o converted.mp3
+```
+
+**Stem separation**
+
+```bash
+curl -sS https://anymodel.org/v1/audio/stem-separation \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F file=@song.mp3 \
+  -o stems.zip
+```
+
+**Voice design**
+
+```bash
+curl -sS https://anymodel.org/v1/audio/voice-design \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "voice_description": "A warm, calm female narrator in her forties with a slight British accent"
+}' > design.json
+jq -r ".previews[0].audio" design.json | base64 --decode > preview.mp3
+```
+
+**Save a preview to your voices**
+
+```bash
+jq '{preview_id: .previews[0].preview_id, audio: .previews[0].audio, text: .text, name: "Calm narrator"}' design.json \
+  | curl -sS https://anymodel.org/v1/audio/voice-design/save \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d @-
+```
+
+| Parameter | Description |
+| --- | --- |
+| model | Optional on every tool: el/sound-effects-v3 on /v1/audio/sound-effects, el/voice-changer-v2 on /v1/audio/speech-to-speech, el/voice-isolator on /v1/audio/isolation, el/voice-design-v3 on /v1/audio/voice-design, el/stem-separation on /v1/audio/stem-separation. A model of another tool is refused with 400 naming the endpoint it belongs to. |
+| text (sound-effects) | Required. What the sound should be, up to 1,000 characters. |
+| duration_seconds (sound-effects) | Optional, 0.5–30 seconds. Left out, the model picks the length, and the effect is billed for the length that came out. |
+| prompt_influence (sound-effects) | Optional, 0–1: how literally the prompt is followed; higher is closer to the text, lower is more varied. |
+| loop (sound-effects) | Optional, true for a sound that loops seamlessly. |
+| file (speech-to-speech, isolation, stem-separation) | Required. The recording, as a multipart file field. Up to 25 MiB, and up to 5 minutes for the voice changer, 10 for isolation and 10 for stem separation; the length is measured by decoding the audio itself, and a longer recording is refused with 400 audio_too_long before anything is charged. A file with more than one audio stream is refused with 400 multiple_audio_streams. |
+| voice (speech-to-speech) | Required. The voice to convert into, in one of two forms. An ElevenLabs voice as el/<voice id> (el/JBFqnCBsd6RMkjVDRZzb), with the ids GET /v1/audio/voices?provider=elevenlabs lists; or an AnyVoice preset as anyvoice/<id> (anyvoice/builtin-7), with the ids GET /v1/audio/voices?provider=anyvoice lists — an AnyVoice preset is converted by the backup model, from the preset's sample. Voices cloned in the AnyVoice studio are not available over the API. An unknown voice answers 404 voice_not_found. |
+| remove_background_noise (speech-to-speech) | Optional, true to clean the recording before the voice is changed. |
+| seed (speech-to-speech) | Optional integer, 0–4294967295, for a repeatable result. |
+| voice_description (voice-design) | Required, 20–1,000 characters: age, gender, accent, tone, pace. |
+| text (voice-design) | Optional, 100–1,000 characters: what the previews say. Left out, a fitting text is written for you and returned as text. |
+| response_format | Optional, in the body or the query string. mp3 (default) returns the audio itself; json returns { "audio": base64, "format": "mp3" }. Stem separation returns a ZIP with one file per stem (vocals.mp3, drums.mp3, …) by default, or { "stems": [{ "name", "format", "audio" }] } with json. Voice design always answers JSON: { "text", "previews": [{ "preview_id", "audio", "format", "duration_seconds" }] }. |
+
+| Save request (POST /v1/audio/voice-design/save) | Description |
+| --- | --- |
+| preview_id | Required in POST /v1/audio/voice-design/save: the preview_id of the preview to keep. It works for 24 hours, with a key of the account that made it. |
+| audio | Required: that preview's base64 audio, sent back unchanged. A preview_id saves only the audio it was issued for. |
+| name | Required: the voice's name in your AnyVoice voices, up to 120 characters. |
+| text | Optional: what the preview says (the text voice-design returned) — the voice is trained better with it. |
+| answer | 201 { "voice": { "id", "object": "voice", "name", "created_at" } }. The voice appears in the AnyVoice studio under your voices; like other studio voices it is not available over the API. |
+
+| Billing | Description |
+| --- | --- |
+| Price | Per second of audio, times the model's coefficient.output: 60,000 tokens a second for sound effects, 60,000 for the voice changer, 60,000 for isolation and 60,000 for stem separation; 3,000,000 tokens a request for voice design. The catalog shows them as billing.unit second or request with billing.base_tokens. |
+| Seconds | A sound effect is billed for the duration_seconds asked for, or, without it, for the length of the effect that came out. The voice changer, isolation and stem separation are billed for the length of the recording sent, rounded up to a whole second (a 12.3-second recording is 13 seconds). The X-Audio-Billed-Seconds response header says how many were billed. |
+| Charge | The price is held from the balance before the call — a sound effect without duration_seconds holds the price of the longest one — and booked only when the audio comes back. A failed request costs nothing, and neither does one the client stopped waiting for. A server works on only so many recordings at once: when it is full, the voice changer, isolation and stem separation answer 503 with the code audio_tools_busy and a Retry-After of 5 seconds, before anything is held. |
+| Saving a voice | POST /v1/audio/voice-design/save costs what cloning a voice costs in the AnyVoice studio, and shows in usage history as anyvoice-clone. It counts toward the studio's limit on voices per account. |
+
 ## Long-running image requests
 
 An image on the slower models takes a minute or more — on the gpt-image models half of the requests finish within a minute, one in ten takes over 100 seconds and a few take three minutes — and the CDN in front of the API closes a connection that has carried no byte for about two minutes. `POST /v1/images/generations` therefore gives a caller five ways to wait. A plain request behaves as it always did.
@@ -791,7 +1005,7 @@ An error response carries `X-Request-Id` (also repeated as `request_id` in the b
 | 503 | server_error | service_unavailable |
 | 503 | server_error | gateway_timeout |
 
-- `400` — the request itself is at fault and will fail the same way again; `message` says what to change. The `code` `output_budget_exhausted` means a reasoning model spent the whole output budget before it could answer: raise `max_tokens`, or compact a long conversation so the model has room to reply. The tokens the model did consume are charged. The `code` `client_attestation_refused` means Meta Muse (`muse/*`) refused the request: the Muse Code subscription behind those models serves only Meta's own Muse Code client, and Meta took this request for another client's — mostly an agent request with a system prompt and tools. The same request is refused again: send it to another model. Nothing is charged. The `code` `not_a_chat_model` means a chat endpoint was called with a model served only on another endpoint, such as an image or video model of a provider that has no chat models: `message` names the endpoint that serves it. Nothing is charged. The `code` `model_not_served` means the model is not served here, and sending the request again will not change that: choose another model — `GET /v1/models` lists the chat and image models, `GET /v1/models/{kind}` the others. Nothing is charged. The `code` `reference_images_unsupported` means the image model cannot use the references sent: a model that draws from the prompt alone was sent reference images or a mask (`image`, `images`, `mask`), or a model that edits was sent a mask it takes none of or more references than it takes — `message` says which. Send the request without them (or with fewer), or use a model that edits images. Nothing is charged. The `code` `reference_images_too_large` means the reference images together are over 24 MiB — the images behind links count too, once downloaded: send smaller or fewer images. Nothing is charged. The `code`s `image_url_unreachable`, `image_url_too_large`, `image_url_not_image`, `image_url_not_public` and `image_url_invalid` mean an image given as a link in a chat request could not be read: the link could not be downloaded, the file is over 10 MiB, what came back is not an image (a web page, for example), the address is private or local, or the link is not a valid URL. Use a public direct link to a PNG, JPEG, GIF or WebP file, or send the image inline as a base64 data URL. Nothing is charged.
+- `400` — the request itself is at fault and will fail the same way again; `message` says what to change. The `code` `output_budget_exhausted` means a reasoning model spent the whole output budget before it could answer: raise `max_tokens`, or compact a long conversation so the model has room to reply. The tokens the model did consume are charged. The `code` `client_attestation_refused` means Meta Muse (`muse/*`) refused the request: the Muse Code subscription behind those models serves only Meta's own Muse Code client, and Meta took this request for another client's — mostly an agent request with a system prompt and tools. The same request is refused again: send it to another model. Nothing is charged. The `code` `not_a_chat_model` means a chat endpoint was called with a model served only on another endpoint, such as an image or video model of a provider that has no chat models: `message` names the endpoint that serves it. Nothing is charged. The `code` `model_not_served` means the model is not served here, and sending the request again will not change that: choose another model — `GET /v1/models` lists the chat and image models, `GET /v1/models/{kind}` the others. Nothing is charged. The `code` `reference_images_unsupported` means the image model cannot use the references sent: a model that draws from the prompt alone was sent reference images or a mask (`image`, `images`, `mask`), or a model that edits was sent a mask it takes none of or more references than it takes — `message` says which. Send the request without them (or with fewer), or use a model that edits images. Nothing is charged. The `code` `reference_images_too_large` means the reference images together are over 24 MiB — the images behind links count too, once downloaded: send smaller or fewer images. Nothing is charged. The `code`s `image_url_unreachable`, `image_url_too_large`, `image_url_not_image`, `image_url_not_public` and `image_url_invalid` mean an image given as a link in a chat request could not be read: the link could not be downloaded, the file is over 10 MiB, what came back is not an image (a web page, for example), the address is private or local, or the link is not a valid URL. Use a public direct link to a PNG, JPEG, GIF or WebP file, or send the image inline as a base64 data URL. Nothing is charged. The `code` `unsupported_input_modality` means the last message carries an image, audio, a video or a document that the model cannot be given — the model does not read that kind of media, or cannot receive it through this API. It is refused rather than answered without it: `error.details.modality` names the kind (`image`, `audio`, `video`, `document`) and `error.details.reason` says which of the two (`unsupported_by_model`, `unsupported_by_transport`). Remove it, or choose a model whose `capabilities.input_modalities` in `GET /v1/models` lists it. Nothing is charged. When the model does take it but every source that can is busy at the moment, the answer is the usual `503` or `429` instead: ask again later. The `code` `unsatisfiable_response_format` means `response_format.json_schema.schema` can never be matched by any reply — an empty `enum`, `allOf` with `false`, `not: {}`; `message` names the place: fix the schema (a `type` that names no JSON type, such as `float`, constrains nothing and is not refused). Nothing is sent and nothing is charged. (A reply that does not match a valid schema is no error: it comes back with 200 and the header `X-AnyModel-Structured-Output: invalid` — see `response_format` in the text models section.)
 - `401` — the key is missing, revoked or mistyped.
 - `402` — the balance ran out; top it up in the cabinet. This, not `403`, is the out-of-money answer. Two `code`s are for keys of a team's employee accounts, and topping up such an account does not help; both refuse free requests too, whatever its balance is. `team_owner_debt` means the team owner has a debt: the requests of the whole team are refused until a payment of the owner repays it, then they work again by themselves. `team_member_debt` means the employee account itself has a debt that is moving to the team owner, usually within a minute: send the request again then. Nothing is charged.
 - `403` — the account behind the key is not active (blocked, or the email is not confirmed yet). Its `code` reads `insufficient_quota` for OpenAI-SDK compatibility; do not map it to "top up".
