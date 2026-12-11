@@ -64,6 +64,7 @@ compare reasoning depth, speed, and cost across Gemini models, or see
   {% card description="Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video." title="Gemini 4 Live" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model code* **gemini-4-live**
+  *   *API* **Live API (WebSocket) only**
   *   *Context* **128K tokens**
   *   *Max output* **64K tokens**
   *   *Modalities* **Audio, Video, Image, Text**
@@ -80,9 +81,10 @@ compare reasoning depth, speed, and cost across Gemini models, or see
   {% card description="Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices." title="Gemini 4 Live Translate" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model code* **gemini-4-live-translate**
+  *   *API* **Live API (WebSocket) only**
   *   *Context* **16K tokens**
   *   *Max output* **32K tokens**
-  *   *Modalities* **Audio (speech), Text (transcript)**
+  *   *Modalities* **Audio input (speech); Audio & Text (transcript) output**
 
   {% /section %}
 
@@ -138,12 +140,12 @@ compare reasoning depth, speed, and cost across Gemini models, or see
 
   ---
 
-  * [Gemini 4 Live](/docs/models/gemini-4-live)
+  * [Gemini 4 Live](/docs/models/gemini-4-live) (Live API / WebSocket only)
   * `gemini-4-live`
 
   ---
 
-  * [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
+  * [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate) (Live API / WebSocket only; audio input)
   * `gemini-4-live-translate`
 {% /table %}
 
@@ -176,7 +178,11 @@ compare reasoning depth, speed, and cost across Gemini models, or see
 
   {% card badge="Stable" description="State-of-the-art image generation and editing models for highly contextual native image creation." href="/docs/models/gemini-3-pro-image" icon="banana_spark" title="Nano Banana Pro" variant="model" /%}
 
-  {% card badge="Stable" description="Low-latency speech-to-text model with utterance-based language detection, speaker diarization, and word timestamps." href="/docs/models/gemini-3.5-transcribe" icon="speech_to_text" title="Gemini 3.5 Transcribe" variant="model" /%}
+  {% card badge="New" description="Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, speaker diarization, 1,000-term custom vocabulary, and Smart transcription." href="/docs/models/gemini-transcribe-1" icon="speech_to_text" title="Gemini Transcribe 1" variant="model" /%}
+
+  {% card badge="New" description="Low-latency real-time streaming speech-to-text model on the Live API with 8 kHz telephony support, custom vocabulary, and Smart transcription." href="/docs/models/gemini-transcribe-live-1" icon="settings_voice" title="Gemini Transcribe Live 1" variant="model" /%}
+
+  {% card badge="Stable" description="Previous-generation speech-to-text model. We recommend updating to Gemini Transcribe 1 or Gemini Transcribe Live 1." href="/docs/models/gemini-3.5-transcribe" icon="speech_to_text" title="Gemini 3.5 Transcribe" variant="model" /%}
 
   {% card badge="New" description="Generate and edit up to 15 seconds of video with native audio, keyframe interpolation, video extension, and character consistency." href="/docs/models/gemini-omni-flash" icon="movie_filter" title="Gemini Omni Flash" variant="model" /%}
 
@@ -272,8 +278,7 @@ compare reasoning depth, speed, and cost across Gemini models, or see
   ---
 
   * [Gemini Omni Flash](/docs/models/gemini-omni-flash)
-  * `gemini-omni-1.2-flash`   
-    `gemini-omni-1.1-flash`
+  * `gemini-omni-1.2-flash`
 
   ---
 
@@ -407,7 +412,8 @@ listed in other sections*
   * [Gemini 4 Live](/docs/models/gemini-4-live)
   * Unified real-time multimodal audio model with fast default responses,
     configurable thinking levels, over 2,000 expressive voices, and Proactive
-    Video.
+    Video. **Live API (WebSocket) only** (`BidiGenerateContent`; does not
+    support `generateContent` or the Interactions API).
   * `gemini-4-live`
 
   ---
@@ -415,8 +421,26 @@ listed in other sections*
   * [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
   * Real-time speech-to-speech translation across 70+ languages, starting in
     under two seconds with instant voice replication or over 2,000 preset
-    voices.
+    voices. **Live API (WebSocket) only** (`BidiGenerateContent`) with
+    **audio-only input**; does not support `generateContent` or the Interactions
+    API.
   * `gemini-4-live-translate`
+
+  ---
+
+  * [Gemini Transcribe 1](/docs/models/gemini-transcribe-1)
+  * Speech-to-text model for pre-recorded audio up to 8 hours with word-level
+    timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart
+    transcription across up to 93 languages.
+  * `gemini-transcribe-1`
+
+  ---
+
+  * [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1)
+  * Low-latency streaming speech-to-text model on the Live API supporting 8 kHz
+    and 16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription
+    across 88 languages.
+  * `gemini-transcribe-live-1`
 
   ---
 
@@ -540,8 +564,7 @@ already be listed in other sections*
   * [Gemini Omni Flash](/docs/models/gemini-omni-flash)
   * Fast video generation and editing up to 15 seconds with native audio,
     keyframe interpolation, and video extension.
-  * `gemini-omni-1.2-flash`   
-    `gemini-omni-1.1-flash`
+  * `gemini-omni-1.2-flash`
 
   ---
 
