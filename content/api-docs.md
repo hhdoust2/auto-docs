@@ -32,7 +32,7 @@ Get one in the AnyModel cabinet, under API Keys. **Replace `<YOUR_API_KEY>` with
 | POST | /v1/messages | Messages (Anthropic format). Vendor-executed server tools are forwarded as sent: web_search and friends need an Anthropic pool, google_search needs a Gemini one; a pool that cannot run the requested tool is refused with 400 unsupported_builtin_tool. Sources come back as annotations[].url_citation. |
 | POST | /v1/responses | Responses API, used by Deep Research routes. Detailed below. |
 | GET | /v1/models | Catalog of callable models with prices. Detailed below. |
-| GET | /v1/models/{kind} | Same list filtered: image, video, tts, stt, embedding, rerank, image-to-text, web; audio for the audio tools (or one of sound-effects, speech-to-speech, audio-isolation, stem-separation, voice-design). |
+| GET | /v1/models/{kind} | Same list filtered: image, video, tts, stt, embedding, rerank, image-to-text, web; audio for the audio tools (or one of sound-effects, speech-to-speech, audio-isolation, stem-separation, voice-design); image-tools for the image tools (or one of remove-background, upscale, erase, expand, restore, colorize). |
 | GET | /v1/models/info?id={id} | Metadata for one model: kind, endpoint, parameters, billing. |
 | GET | /v1/balance | Balance tokens left on the key. |
 | GET | /v1/dashboard/billing/subscription | The same balance in USD, in the shape one-api / new-api panels poll (hard_limit_usd; /v1/dashboard/billing/usage answers total_usage 0). Also /v1/dashboard/billing/credit_grants (total_available) and new-api's /v1/api/user/self (data.quota, 500000 per USD). Answered at zero balance. |
@@ -40,6 +40,12 @@ Get one in the AnyModel cabinet, under API Keys. **Replace `<YOUR_API_KEY>` with
 | POST | /v1/images/edits | Image edit in the form of the OpenAI SDK's images.edit: the pictures as image (or image[]) files and an optional mask file in multipart/form-data, or as images: [{image_url}] in JSON. Answered and priced like image generation. stream=true is answered with OpenAI's streaming events (image_edit.partial_image, image_edit.completed); Accept: text/event-stream gives this API's own event stream instead. See "Long-running image requests". |
 | GET | /v1/images/generations/{id} | Poll an image request accepted with background: true or Prefer: respond-async. See "Long-running image requests". |
 | GET | /v1/images/jobs/{id} | The same request as a job object: its state, and the status and code of a failure. See "Long-running image requests". |
+| POST | /v1/images/remove-background | The subject cut out onto a transparent background. Detailed below (Image tools). |
+| POST | /v1/images/upscale | A picture enlarged up to 4 times. Detailed below (Image tools). |
+| POST | /v1/images/erase | What a mask marks erased and filled in. Detailed below (Image tools). |
+| POST | /v1/images/expand | A picture painted past its edges (outpaint). Detailed below (Image tools). |
+| POST | /v1/images/restore | An old photo repaired: noise, scratches, blur. Detailed below (Image tools). |
+| POST | /v1/images/colorize | A black-and-white photo in color, or a photo in black and white or sepia. Detailed below (Image tools). |
 | POST | /v1/videos/generations | Video generation (asynchronous). Detailed below. |
 | GET | /v1/videos/{request_id} | Poll a video job. |
 | GET | /v1/videos/{request_id}/content | Download the finished video through the gateway. |
@@ -130,7 +136,8 @@ curl -sS https://anymodel.org/v1/models -H "Authorization: Bearer $ANYMODEL_API_
 - `billing.scales` — further multipliers that unit is scaled by before the coefficient (images: `quality` and `size`). `base_tokens` alone is the cheapest variant, not the price of an arbitrary request.
 - `billing.rates` — per-unit charge that depends on a request parameter rather than one fixed number (video: balance tokens per second for each resolution).
 - `billing.coefficient` — whenever a `billing` block is present, it is `{ "input": number, "output": number }`, never a bare number. A flat-rate model reports the same value in both directions; partner routes priced per direction report two. Outside chat there is no direction: both numbers are equal and the charge uses `output`.
-- Text models carry no `kind` field — `kind` appears only on image, video, tts, stt, embedding, rerank, imageToText and web entries. There is no `/v1/models/{kind}` slug for text: list them from `GET /v1/models` and keep the entries without a `kind`. (`imageToText` models are vision chat models: they are called on `/v1/chat/completions` like text ones and are metered per token.)
+- `billing.cache_read_discount` — Claude and Chinese chat models (DeepSeek, GLM, Kimi, Qwen and others) only, present while the cache-read discount is on: the fraction by which a prompt token the upstream served from its prompt cache is cheaper than a fresh one (`0.03` = 3% off `coefficient.input`). Absent means cache reads cost the same as fresh input.
+- Text models carry no `kind` field — `kind` appears only on image, video, tts, stt, embedding, rerank, imageToText, web and moderation entries, and on the audio and image tools, whose kinds are their own (`soundEffects`, `backgroundRemoval`, …) and whose `endpoint` says where to call them. There is no `/v1/models/{kind}` slug for text: list them from `GET /v1/models` and keep the entries without a `kind`. (`imageToText` models are vision chat models: they are called on `/v1/chat/completions` like text ones and are metered per token.)
 
 ### Use the id exactly as the catalog returns it
 
@@ -143,8 +150,11 @@ Which prefixes exist depends on what the gateway has connected, so treat the ids
 Chat and any other call metered from prompt/completion token usage:
 
 ```
-billed = ceil(prompt_tokens × coefficient.input + completion_tokens × coefficient.output)
+billed = ceil((prompt_tokens − cached_tokens × cache_read_discount) × coefficient.input
+              + completion_tokens × coefficient.output)
 ```
+
+`prompt_tokens` counts the whole prompt, the cached part included; `cached_tokens` is the part of it the upstream served from its prompt cache, as the response reports it — `usage.prompt_tokens_details.cached_tokens` on Chat Completions, `usage.input_tokens_details.cached_tokens` on Responses, `usage.cache_read_input_tokens` on `/v1/messages` (where `input_tokens` excludes the cache, so there `prompt_tokens` = `input_tokens + cache_read_input_tokens + cache_creation_input_tokens`). `cache_read_discount` is `billing.cache_read_discount` from the model's catalog entry, 0 when absent (GPT, Grok and Gemini models have none). Where an upstream does not report its cache read in usage, the gateway estimates the cached part from what that upstream metered for the request and discounts the estimate, so such a charge can come out below what this formula gives from the response's own `cached_tokens`. The cache itself is placed by the gateway — on Claude models it sets the `cache_control` breakpoints itself, and OpenAI-compatible upstreams cache automatically — so what decides your hit rate is a stable prompt prefix: keep the system prompt, tool list and earlier turns byte-identical from request to request and put anything that changes (timestamps, ids, the new question) at the end.
 
 Embeddings and reranking are metered from input token usage (estimated from text when the provider omits it), and that whole count is charged at `coefficient.output` — the same side every non-chat modality uses.
 
@@ -889,6 +899,85 @@ jq '{preview_id: .previews[0].preview_id, audio: .previews[0].audio, text: .text
 | Seconds | A sound effect is billed for the duration_seconds asked for, or, without it, for the length of the effect that came out. The voice changer, isolation and stem separation are billed for the length of the recording sent, rounded up to a whole second (a 12.3-second recording is 13 seconds). The X-Audio-Billed-Seconds response header says how many were billed. |
 | Charge | The price is held from the balance before the call — a sound effect without duration_seconds holds the price of the longest one — and booked only when the audio comes back. A failed request costs nothing, and neither does one the client stopped waiting for. A server works on only so many recordings at once: when it is full, the voice changer, isolation and stem separation answer 503 with the code audio_tools_busy and a Retry-After of 5 seconds, before anything is held. |
 | Saving a voice | POST /v1/audio/voice-design/save costs what cloning a voice costs in the AnyVoice studio, and shows in usage history as anyvoice-clone. It counts toward the studio's limit on voices per account. |
+
+## Image tools
+
+Six tools on their own endpoints, with the same key and balance as the rest of the API: POST /v1/images/remove-background cuts the subject out onto a transparent background; POST /v1/images/upscale enlarges a picture up to 4 times; POST /v1/images/erase removes what a mask marks and fills the place in; POST /v1/images/expand paints the picture past its edges (outpaint), to a new aspect ratio or by a number of pixels on each side; POST /v1/images/restore repairs an old photo (noise, scratches, blur); POST /v1/images/colorize colors a black-and-white photo, or turns a photo black and white or sepia. Send the picture as a file in image (multipart/form-data), or in JSON as a data URL, bare base64 or an http(s) link (also { "image_url": ... }): PNG, JPEG or WebP, up to 20 MiB and 16.8 MP. The model field may be left out: each tool has one model, listed by GET /v1/models/image-tools. The answer has the shape of /v1/images — { "created", "model", "output_format", "size", "data": [{ "b64_json" }] } — or, with response_format=binary, the picture's own bytes. Answers are synchronous: a request not answered within 115 seconds is stopped with 504 and nothing is charged.
+
+**Remove background**
+
+```bash
+curl -sS https://anymodel.org/v1/images/remove-background \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@product.jpg \
+  -F response_format=binary \
+  -o product.png
+```
+
+**Upscale**
+
+```bash
+curl -sS https://anymodel.org/v1/images/upscale \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "image": "https://example.com/photo.jpg",
+  "upscale_factor": 2
+}' | jq -r ".data[0].b64_json" | base64 --decode > photo-2x.png
+```
+
+**Erase by mask**
+
+```bash
+curl -sS https://anymodel.org/v1/images/erase \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@room.png \
+  -F mask=@mask.png \
+  -F response_format=binary \
+  -o room-clean.png
+```
+
+**Expand (outpaint)**
+
+```bash
+curl -sS https://anymodel.org/v1/images/expand \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@portrait.jpg \
+  -F aspect_ratio=16:9 \
+  -F prompt="a quiet beach at sunset" \
+  -F response_format=binary \
+  -o wide.png
+```
+
+**Restore and colorize an old photo**
+
+```bash
+curl -sS https://anymodel.org/v1/images/restore -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@grandma-1952.jpg -F response_format=binary -o restored.png
+curl -sS https://anymodel.org/v1/images/colorize -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@restored.png -F color=color_contemporary -F response_format=binary -o colorized.png
+```
+
+| Parameter | Description |
+| --- | --- |
+| model | Optional on every tool: anymedia/remove-background on /v1/images/remove-background, anymedia/upscale on /v1/images/upscale, anymedia/erase on /v1/images/erase, anymedia/expand on /v1/images/expand, anymedia/restore on /v1/images/restore, anymedia/colorize on /v1/images/colorize. A model of another tool is refused with 400 naming the one this endpoint takes. |
+| image | Required. The picture: a file field in multipart/form-data, or in JSON a data URL (data:image/png;base64,...), bare base64, an http(s) link, or { "image_url": ... }. PNG, JPEG or WebP, up to 20 MiB and 16.8 MP (for example 4096x4096). A picture turned by its EXIF orientation is worked on as it is seen. |
+| mask (erase) | Required on erase, refused on every other tool. A picture of the same proportions as image, white (light) where to erase, black where to keep; transparency counts as black, so white strokes painted on a transparent layer work as they are. It is stretched to the picture's size. |
+| upscale_factor (upscale) | Optional, more than 1 and up to 4, decimals allowed (1 would return the picture at its own size); 2 by default. The picture must be at least 256 px on each side, and the result at most 16.8 MP: a larger factor is refused with 400, naming the largest this picture allows. |
+| aspect_ratio (expand) | W:H (16:9, 4:5, 1:1 …), between 1:3 and 3:1: the smallest canvas of that shape that holds the picture, the picture in its middle. The canvas can be at most 16.8 MP. |
+| left, right, top, bottom (expand) | Instead of aspect_ratio: the pixels to add on each side, 0–4096 each. The expanded picture can be at most 16.8 MP, the same as an upscale's result. |
+| prompt, negative_prompt, seed (expand) | Optional: what to paint in the new area and what to avoid, in English (the model reads English only), up to 2,000 characters each; seed 0–2,147,483,647 for a repeatable result. Without a prompt the model continues the picture on its own. |
+| color (colorize) | Optional: color_contemporary, color_vivid, black_and_white, sepia_vintage; color_contemporary by default. |
+| image (expand) | A picture with fully transparent pixels on an edge — a removed background, for one — is refused with 400 invalid_image: the model cannot expand it. Lay it on a background first. |
+| output_format | Optional: png (default), jpeg or webp. remove-background takes png or webp (a JPEG has no transparency). |
+| response_format | Optional, in the body or the query string: b64_json (default) — the JSON answer above; binary — the picture's bytes with its Content-Type. url is not offered: results are not stored. |
+| Errors | 400 with a code for what to change before anything is charged — invalid_image, invalid_image_size, invalid_mask, mask_required, unknown_parameter (a field the tool does not read), model_not_found; 400 content_refused when the picture breaks the model's content policy; 413 image_too_large; 415 unsupported_content_type; 504 when the picture was not ready in time; 503 tool_unavailable; 503 image_tools_busy with Retry-After when the server is busy with other pictures; 503 service_unavailable with Retry-After when the tool's provider cannot serve right now; 404 model_not_found while no provider of the tool is connected; 502 image_tool_failed when the result could not be prepared, 502 result_too_large when it came out larger than 64 MiB. Nothing is charged on any of them. |
+
+| Billing | Description |
+| --- | --- |
+| Price | Per picture, whatever its size: remove-background 180,000 tokens ($0.009), upscale 640,000 tokens ($0.032), erase 320,000 tokens ($0.016), expand 320,000 tokens ($0.016), restore 400,000 tokens ($0.020), colorize 400,000 tokens ($0.020). The catalog shows each as billing.unit image, base_tokens 100,000 and its coefficient.output. |
+| Charge | The price is held from the balance before the call and booked only when the picture comes back. A refused, failed or timed-out request costs nothing, and neither does one the client stopped waiting for. |
 
 ## Long-running image requests
 
