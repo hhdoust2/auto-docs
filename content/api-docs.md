@@ -217,6 +217,8 @@ Size scales the same way on every route. The ladder that applies to a given mode
 
 On `cx/gpt-image-*` quality and size are a preference, not a guarantee: the backend picks the quality and size it draws at itself, and the charge follows the quality and size the request asked for, whatever comes back.
 
+A model sold in several resolutions — `flow/nano-banana-3`: 2K, 4K and 8K — adds a ladder of its own: `billing.scales.resolution` gives each tier's multiplier, 2K being ×1, and it joins the product above. The tier is the request's `resolution`, or the one the long side of its `size` names. Unlike quality and size elsewhere, the tier is checked against what arrives: when the picture delivered is a lower tier than the one ordered, the lower tier is charged — never below the model's lowest tier on sale (2K for `flow/nano-banana-3`).
+
 Other non-token units (`character` for speech, `minute` for transcription, `request` for search and fetch) charge `ceil(base_tokens × units × coefficient.output)`; a transcription is billed by started minute, so 61 seconds counts as two.
 
 Image and video models are priced per model and tier — resolution, sound, quality — at 50 % of the vendor's own API list price (Seedance: of the market price, which is above ByteDance's list), the same number in every namespace that serves the model, except `krea/`: there the same rows sell at 75 % of that list price, but `krea/kling-3.0` at 91 % (std, pro, 4k), 103 % (std+audio) and 109 % (pro+audio), `krea/veo-3.1-lite` at 91 %. A few `anymedia/` models sell at a share of their own: `anymedia/seedance-2-5` at 64 % (720p), 83 % (480p) and 80 % (1080p), `anymedia/seedance-2-5-draft` at 66 %, `anymedia/hailuo-02` at 53 %, `anymedia/wan-3.0` at 70 %, `anymedia/seedream-5-lite` at 94 %, `anymedia/seedream-5-pro` at 66 %, `anymedia/gpt-image-2.5` at 246.8 %, `anymedia/gpt-image-2.5-fast` at 246.8 %, `anymedia/nano-banana-pro` at 328.4 %, `anymedia/ideogram-v4.5` at 116.7 %, `anymedia/craft-v1` at 175 %, `anymedia/muse-image` at 175 %. Grok video sells at a share of its own too: `xai/grok-imagine-video` at 12.5 %, `xai/grok-imagine-video-1.5` at 12.5 %. The price reaches a client as `billing.base_tokens`, `billing.scales` and `billing.rates`, so the rule never has to be applied by hand.
@@ -590,6 +592,24 @@ curl -sS https://anymodel.org/v1/images/generations \
 }'
 ```
 
+**Nano Banana 3: 4K on a transparent background**
+
+```bash
+curl -sS https://anymodel.org/v1/images/generations \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "flow/nano-banana-3",
+  "prompt": "A red fox sticker with clean edges, nothing around it",
+  "n": 1,
+  "size": "1024x1024",
+  "resolution": "4k",
+  "background": "transparent",
+  "response_format": "b64_json"
+}'
+```
+
 **Decode a b64_json image**
 
 ```bash
@@ -602,6 +622,8 @@ jq -r ".data[0].b64_json" result.json | base64 --decode > image.png
 | prompt | Required. Describe the result and how a reference should be used. Each model takes a prompt of up to maxPromptChars characters, listed in GET /v1/models/info?id=<model> (for example 5000 on anymedia/seedream-5-pro, 4000 on anymedia/seedream-4.5, 2500 on anymedia/nano-banana-2); a longer prompt is refused with 400 prompt_too_long before anything is held or charged. |
 | n | Optional number of images, at most 10 — a larger value is clamped to that. Each delivered image is billed separately, from 100,000 tokens for a medium square one, scaled by quality and size. |
 | size | Optional. Common values: 1024x1024, 1792x1024, 1024x1792. Availability depends on the model. |
+| resolution | Optional, on a model sold in several resolutions, each at its own price — flow/nano-banana-3: 2k (the default), 4k or 8k. Without it the long side of size picks the tier: up to 2048 draws 2k, up to 4096 draws 4k, a larger one 8k, and a smaller size draws the model's lowest tier. Each tier's price multiplier is published with the model as billing.scales.resolution in GET /v1/models. 8k is sold only to an account that has topped up its balance at least once: a free account is refused with 403 resolution_requires_paid_account. A tier the model does not sell is refused with 400 unsupported_resolution. Both refusals come before anything is held or charged. 8k pictures are drawn a few at a time: while that is full the request is answered 503 image_resolution_busy with Retry-After, nothing charged. When the picture that arrives is a lower tier than the one ordered, the lower tier is what is charged, never below the model's lowest tier (2k). |
+| background | Optional "transparent" asks for the picture on a transparent background, on a model that draws one — flow/nano-banana-3 at 2k and 4k; at 8k it is refused with 400 unsupported_background before anything is held or charged. The boolean true is something else: it asks for an asynchronous answer (see "Long-running image requests"). |
 | quality | Optional: low, medium, high, or auto where supported. The DALL·E-3 names standard and hd are accepted too, and are billed as medium and high. On the cx/gpt-image-* models quality and size are a preference, not a guarantee: the backend picks the quality and size it draws at itself — a 1024x1024 request may come back as 1254x1254, a high one drawn at medium — and the image is billed at the quality and size the request asked for. |
 | image / images | Optional one or several base64 data URLs for references. Up to four references in Image Studio. Grok Imagine (xai/grok-imagine-image, -2.0, -quality) edits with up to five, as PNG, JPEG or WebP, and also takes public https links; it takes no mask. An edit is billed as one image of the model. A model that draws from the prompt alone refuses them with 400 reference_images_unsupported, and so does a model that edits when sent more references than it takes or a mask it takes none of; nothing is charged. While the route that takes them is down, an edit is answered 503 reference_images_unavailable. |
 | output_format | Optional png, jpeg, or webp where supported. |
