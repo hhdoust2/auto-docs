@@ -22,13 +22,26 @@ OpenRouter enforces three kinds of limits:
 
 | Limit type | What it governs | Error on exceeding | Where to check |
 | - | - | - | - |
-| [Credit limits](#credit-limits) | How much you can spend (account balance, per-key credit caps, and the in-flight spending budget) | `402` | `GET /api/v1/key` → `limit_remaining`; `error.metadata.limit_source` on the error response |
+| [Credit limits](#credit-limits) | How much you can spend (account balance, per-key credit caps, and the in-flight spending budget) | `402` | `GET /api/v1/credits` (account balance); `GET /api/v1/key` → `limit_remaining` (per-key cap); `error.metadata.limit_source` on the error response |
 | [Budget limits](#budget-limits) | Spend caps an org admin configured: guardrail budgets, workspace budgets, and the key's own limit once it is spent | `403` | `GET /api/v1/key` → `budgets` and `effective_budget`; `error.metadata` on the error response |
 | [Rate limits](#rate-limits) | How many requests you can make (free-model request caps, key-management caps, per-IP burst limits, and DDoS protection) | `429` | `X-RateLimit-*` headers on free-model and key-management errors |
 
 ## Checking your limits
 
-To check the rate limit or credits left on an API key, make a GET request to `https://openrouter.ai/api/v1/key`.
+Choose the endpoint based on the key you have and whether you need key-scoped spend or total account balance:
+
+| Endpoint | Key required | Returns |
+| - | - | - |
+| `GET /api/v1/key` | Any API key (a standard key is sufficient; management keys also return their own metadata) | Key-scoped spend (`usage`, `usage_daily`, `usage_weekly`, `usage_monthly`), per-key `limit` and `limit_remaining`, and enforced `budgets` / `effective_budget`. Does **not** return total account credit balance. |
+| `GET /api/v1/credits` | Account-level [Management API key](https://openrouter.ai/docs/guides/overview/auth/management-api-keys) or an org-admin / owner-created personal key | Account-wide `total_credits` purchased and `total_usage` (remaining balance is `total_credits - total_usage`). Returns `403` for workspace-scoped management keys and non-admin inference keys. |
+
+All monetary values in both responses are in **USD** (`1 credit = $1 USD`).
+
+> [!NOTE]
+>
+> In `GET /api/v1/key`, `limit` and `limit_remaining` describe only the **per-key cap** for the current `limit_reset` window (`daily`, `weekly`, `monthly`, or all-time when `null`) — not your total account credit balance. When `limit_reset` is set (for example, `"weekly"`), `limit_remaining` is `max(0, limit - counted spend in the active window)` (including BYOK spend when `include_byok_in_limit` is `true`), so all-time `usage` plus `limit_remaining` will not equal `limit`. Likewise, `budgets` and `effective_budget` show enforced spend caps (guardrails, workspace budgets, and key limits), not your total account balance.
+
+To check the spend, per-key limit, and enforced budgets for the current API key, make a GET request to `https://openrouter.ai/api/v1/key`.
 
 ```typescript title="TypeScript SDK" lines theme={null}
 import { OpenRouter } from '@openrouter/sdk';
@@ -311,7 +324,7 @@ echo "$response" | jq '.data | {
 Credit limits govern how much you can spend. They come from three places:
 
 1. **Account balance**, your available credits across the account. If your account has a negative credit balance, you may see `402` errors, including for free models. Adding credits to put your balance above zero allows you to use those models again.
-2. **Per-key credit limits**, an optional spending cap configured on an individual API key. The `limit`, `limit_reset`, and `limit_remaining` fields in the `GET /api/v1/key` response above describe this cap and how much of it remains.
+2. **Per-key credit limits**, an optional spending cap configured on an individual API key. The `limit`, `limit_reset`, and `limit_remaining` fields in the `GET /api/v1/key` response above describe this cap and how much of it remains. Native web search, which the model's provider runs, can take a key over its limit by the cost of one request's searches. See [Keys with a spend limit](https://openrouter.ai/docs/guides/features/server-tools/web-search.md#keys-with-a-spend-limit).
 3. **In-flight spending budget**, a cap on the estimated cost of the paid requests you have running or recently completed, relative to your balance. See [In-flight spending budget](#in-flight-spending-budget) below.
 
 ### In-flight spending budget
@@ -464,7 +477,9 @@ The `free_model_daily_requests` field in the `GET /api/v1/key` response above re
 
    Each endpoint counts separately, except that `PATCH` and `DELETE` on `/api/v1/keys/{hash}` share a count. The limits for key writes are lower than the limits for the other endpoints. These responses don't include `X-RateLimit-*` headers, so wait a few seconds and retry with exponential backoff.
 
-4. **DDoS protection**: Cloudflare's DDoS protection will block requests that dramatically exceed reasonable usage.
+4. **New-account limits**: Accounts have a temporary per-model requests-per-minute limit on some paid models until a few days after they first add credits. The limit applies to accounts that haven't added credits yet and to older accounts that add credits for the first time, and it lifts automatically. Enterprise, Pro, and invoiced accounts don't have it. Requests over the limit fail with `429` and a message that starts with `Rate limit reached: new accounts are limited to`. Retry with exponential backoff.
+
+5. **DDoS protection**: Cloudflare's DDoS protection will block requests that dramatically exceed reasonable usage.
 
 ### Handling 429 errors
 
@@ -484,7 +499,7 @@ Requests rejected with `429` fail with a standard [error response](https://openr
 
 A `429` error can come from two places:
 
-1. **OpenRouter**, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, or DDoS protection).
+1. **OpenRouter**, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, new-account limits, or DDoS protection).
 2. **The upstream provider**, when the provider serving your request is rate limiting or at capacity. In this case `error.metadata.provider_code` carries the provider's original error code when available, and [fallback routing](https://openrouter.ai/docs/guides/routing/provider-selection.md) retries other providers for the same model automatically before the error reaches you. You can also specify [fallback models](https://openrouter.ai/docs/guides/routing/model-fallbacks.md) to try a different model when all providers for the first are exhausted.
 
 > [!NOTE]
