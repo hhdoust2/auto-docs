@@ -485,6 +485,132 @@ Unlimited
 </tbody>
 </table>
 
+### Lyria 4 rate limits {#lyria-4}
+
+The following standard interactive rate limits apply to
+[`lyria-4`](/docs/models/lyria-4):
+
+<table>
+<thead>
+<tr>
+<th>
+
+Usage tier
+
+</th>
+<th>
+
+Requests per minute (RPM)
+
+</th>
+<th>
+
+Tokens per minute (TPM)
+
+</th>
+<th>
+
+Requests per day (RPD)
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+150
+
+</td>
+<td>
+
+4,000,000
+
+</td>
+<td>
+
+500
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+500
+
+</td>
+<td>
+
+10,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+5,000
+
+</td>
+<td>
+
+30,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Lyria 4 doesn't support the [Batch API](/docs/batch-api),
+[Flex inference](/docs/flex-inference), or
+[Priority inference](/docs/priority-inference).
+
 ### Gemini 4 Live rate limits {#gemini-4-live}
 
 The following standard interactive rate limits apply to
@@ -930,6 +1056,132 @@ events) do not consume separate RPM or RPD quota. Genie 4 doesn't support the
 [Batch API](/docs/batch-api), [Flex inference](/docs/flex-inference), or
 [Priority inference](/docs/priority-inference).
 
+### Gemini Decision 2 rate limits {#gemini-decision-2}
+
+The following standard interactive rate limits apply to
+[Gemini Decision 2](/docs/models/gemini-decision-2) on the
+[Decisions API](/docs/decisions-api):
+
+<table>
+<thead>
+<tr>
+<th>
+
+Usage tier
+
+</th>
+<th>
+
+Requests per minute (RPM)
+
+</th>
+<th>
+
+Tokens per minute (TPM)
+
+</th>
+<th>
+
+Requests per day (RPD)
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+200
+
+</th>
+<th>
+
+50,000
+
+</th>
+<th>
+
+10,000
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+4,500
+
+</td>
+<td>
+
+3,000,000
+
+</td>
+<td>
+
+150,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+15,000
+
+</td>
+<td>
+
+12,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+90,000
+
+</td>
+<td>
+
+60,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Gemini Decision 2 doesn't support the [Batch API](/docs/batch-api) or Flex or
+Priority inference.
+
 ### Gemini Decision 1 rate limits {#gemini-decision}
 
 The following standard interactive rate limits apply to
@@ -1053,7 +1305,8 @@ Unlimited
 </tbody>
 </table>
 
-Gemini Decision 1 doesn't support the [Batch API](/docs/batch-api).
+Gemini Decision 1 doesn't support the [Batch API](/docs/batch-api) or Flex or
+Priority inference.
 
 ## Priority inference rate limits {#priority}
 
@@ -1102,18 +1355,6 @@ Gemini 4 Carbon
 5,000,000
 
 </th>
-</tr>
-<tr>
-<td>
-
-Gemini 4 Argon
-
-</td>
-<td>
-
-5,000,000
-
-</td>
 </tr>
 <tr>
 <td>
@@ -1403,18 +1644,6 @@ Gemini 4 Carbon
 <tr>
 <td>
 
-Gemini 4 Argon
-
-</td>
-<td>
-
-500,000,000
-
-</td>
-</tr>
-<tr>
-<td>
-
 Gemini 4 Neon
 
 </td>
@@ -1696,18 +1925,6 @@ Gemini 4 Carbon
 1,000,000,000
 
 </th>
-</tr>
-<tr>
-<td>
-
-Gemini 4 Argon
-
-</td>
-<td>
-
-1,000,000,000
-
-</td>
 </tr>
 <tr>
 <td>

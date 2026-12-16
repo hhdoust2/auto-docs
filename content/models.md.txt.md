@@ -63,17 +63,17 @@ Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ la
 
 > **Caution:**
 > 
-> `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models). Effective
-> December 15, 2026, it will no longer be available to select in Google AI
-> Studio. API requests to `gemini-4-argon` will automatically route to
+> `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models) and is no
+> longer available to select in Google AI Studio. Effective December 15, 2026, API
+> requests to `gemini-4-argon` from existing projects automatically route to
 > [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Update your model string
-> to `gemini-4-carbon`, or use [`gemini-4-neon`](/docs/models/gemini-4-neon) for
-> faster responses. Review the
+> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or
+> use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
+> the
 > [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
 > or the
-> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
-> before December 15, 2026.
+> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
 <table>
 <thead>
@@ -124,18 +124,6 @@ Endpoint
 <td>
 
 `gemini-4-hydrogen`
-
-</td>
-</tr>
-<tr>
-<td>
-
-[Gemini 4 Argon](/docs/models/gemini-4-argon) (Deprecated)
-
-</td>
-<td>
-
-`gemini-4-argon`
 
 </td>
 </tr>
@@ -203,6 +191,8 @@ Endpoint
 [Gemini Omni Flash](/docs/models/gemini-omni-flash) — New — Generate and edit up to 15 seconds of video with native audio, keyframe interpolation, video extension, and character consistency.
 
 [Genie 4](/docs/models/genie-4) — New — Stream real-time, steerable 24 fps interactive worlds with synchronized 48 kHz stereo audio over WebRTC and WebSockets.
+
+[Lyria 4](/docs/models/lyria-4) — New — Generate 48 kHz stereo songs up to 5 minutes from text or instrumental audio references, and iteratively edit tracks and single stems.
 
 [Gemini 3 Flash](/docs/models/gemini-3-flash-preview) — Preview — Frontier-class performance rivaling larger models at a fraction of the cost.
 
@@ -1135,21 +1125,6 @@ Text-to-image model featuring fast and ultra-fast generation (shut down).
 *This section contains all music generation models, including ones that may
 already be listed in other sections*
 
-> **Caution:**
-> 
-> `lyria-realtime-exp` and the [Live Music API](/api-reference/live-music)
-> (`BidiGenerateMusic` endpoint) are
-> [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
-> December 15, 2026. Starting on that date, `lyria-realtime-exp` will no longer be
-> available in the Gemini API or Google AI Studio. API requests to
-> `lyria-realtime-exp` will fail and won't reroute automatically.
-> 
-> Remove or disable calls to `lyria-realtime-exp` and the Live Music API before
-> December 15, 2026. For non-real-time music generation, use the
-> [`lyria-3.5`](/docs/models/lyria-3.5) or
-> [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
-> [Generate music with Lyria 3.5](/docs/music-generation).
-
 <table>
 <thead>
 <tr>
@@ -1174,20 +1149,39 @@ Endpoint
 <tr>
 <th>
 
+[Lyria 4](/docs/models/lyria-4)
+
+</th>
+<th>
+
+Generate 48 kHz stereo songs (roughly 45 seconds to 5 minutes) from text or
+purely instrumental audio references, and iteratively edit songs and single
+stems.
+
+</th>
+<th>
+
+`lyria-4`
+
+</th>
+</tr>
+<tr>
+<td>
+
 [Lyria 3.5](/docs/models/lyria-3.5)
 
-</th>
-<th>
+</td>
+<td>
 
-Our flagship music generation model, optimized for full-length songs with
-complex structural coherence.
+Previous-generation music generation model supporting full-length songs from
+text or image inputs.
 
-</th>
-<th>
+</td>
+<td>
 
 `lyria-3.5`
 
-</th>
+</td>
 </tr>
 <tr>
 <td>
@@ -1221,24 +1215,6 @@ Previous generation music generation model for full-length songs.
 <td>
 
 `lyria-3-pro-preview`
-
-</td>
-</tr>
-<tr>
-<td>
-
-[Lyria RealTime](/docs/models/lyria-realtime-exp) (Deprecated)
-
-</td>
-<td>
-
-Deprecated experimental real-time streaming music generation model. This
-model will shut down on December 15, 2026, with no automatic rerouting.
-
-</td>
-<td>
-
-`lyria-realtime-exp`
 
 </td>
 </tr>
@@ -1351,20 +1327,39 @@ Endpoint
 <tr>
 <th>
 
-[Gemini Decision 1](/docs/models/gemini-decision-1)
+[Gemini Decision 2](/docs/models/gemini-decision-2)
 
 </th>
 <th>
+
+Latest multimodal decision model for calibrated yes/no, choice, and score
+decisions with zero output tokens using the
+[Decisions API](/docs/decisions-api).
+
+</th>
+<th>
+
+`gemini-decision-2`
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Gemini Decision 1](/docs/models/gemini-decision-1)
+
+</td>
+<td>
 
 Fast, calibrated multimodal yes/no, choice, and score decisions with zero
 output tokens using the [Decisions API](/docs/decisions-api).
 
-</th>
-<th>
+</td>
+<td>
 
 `gemini-decision-1`
 
-</th>
+</td>
 </tr>
 <tr>
 <td>
@@ -1430,8 +1425,8 @@ robotics tasks.
 > **Warning:**
 > 
 >  These models are [deprecated](/docs/deprecations)
-> and will be shut down soon; migrate to newer models to prevent service
-> interruptions.
+> and have been shut down. Migrate to supported models or see the
+> [deprecations page](/docs/deprecations) for recommended replacements.
 
 <table>
 <thead>
@@ -1457,21 +1452,39 @@ Endpoint
 <tr>
 <th>
 
-[Gemini Robotics ER 1.6](/docs/models/gemini-robotics-er-1.6-preview) (Shut down)
+[Lyria RealTime](/docs/models/lyria-realtime-exp) (Shut down)
 
 </th>
 <th>
+
+Experimental real-time streaming music generation model (shut down on
+December 15, 2026, with no automatic rerouting).
+
+</th>
+<th>
+
+`lyria-realtime-exp`
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Gemini Robotics ER 1.6](/docs/models/gemini-robotics-er-1.6-preview) (Shut down)
+
+</td>
+<td>
 
 Advanced embodied reasoning model that understands physical spaces and plans
 multi-step tasks for robotic agents with new capabilities like instrument
 reading, improved spatial and physical reasoning.
 
-</th>
-<th>
+</td>
+<td>
 
 `gemini-robotics-er-1.6-preview`
 
-</th>
+</td>
 </tr>
 <tr>
 <td>

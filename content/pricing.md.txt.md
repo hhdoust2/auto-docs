@@ -526,6 +526,112 @@ more queries to Google Search. You will be charged for each individual search
 query performed.
 
 
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$2.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
+
+
 ## Gemini 4 Neon {#gemini-4-neon}
 
 *[`gemini-4-neon`](/docs/models/gemini-4-neon)*
@@ -1000,6 +1106,112 @@ Not available
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
+
+
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.50
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$7.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.075   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
 
 
 ## Gemini 4 Hydrogen {#gemini-4-hydrogen}
@@ -1478,111 +1690,6 @@ more queries to Google Search. You will be charged for each individual search
 query performed.
 
 
-Contributor
-
-> **Note:**
-> 
-> The Gemini API Contributor Tier is offered as a private preview on an
-> invite-only basis. Speed and reliability are equivalent to
-> [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-> email and see a callout in AI Studio.
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD*
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Free of charge
-
-</th>
-<th>
-
-$0.75
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Free of charge
-
-</td>
-<td>
-
-$3.75
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Free of charge
-
-</td>
-<td>
-
-$0.0375   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-[Yes](/docs/terms)
-
-</td>
-<td>
-
-[Yes](/docs/logs-policy#contributor-tier)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* Discounts and model availability are subject to change.
-
-
 ## Gemini 4 Live {#gemini-4-live}
 
 *[`gemini-4-live`](/docs/models/gemini-4-live)*
@@ -1963,599 +2070,6 @@ Used to improve our products
 * Estimated pricing is based on 25 audio tokens per second
 for input and 175 text tokens per minute for output, for an effective blended
 rate of approximately $0.0064 per min ($0.38 per hour) for Gemini Transcribe Live 1.
-
-## Gemini 4 Argon {#gemini-4-argon}
-
-*[`gemini-4-argon`](/docs/models/gemini-4-argon)*
-
-> **Caution:**
-> 
-> Gemini 4 Argon (`gemini-4-argon`) is
-> [deprecated](/docs/deprecations#gemini-4-models). Effective December 15, 2026,
-> it will no longer be available to select in Google AI Studio. API requests to
-> `gemini-4-argon` will automatically route to
-> [Gemini 4 Carbon (`gemini-4-carbon`)](/docs/models/gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). For faster responses and
-> lower per-turn token spend, consider
-> [Gemini 4 Neon (`gemini-4-neon`)](/docs/pricing#gemini-4-neon).
-> 
-> [Contributor Tier](/docs/logs-policy#contributor-tier) eligibility is managed
-> separately and does not transfer automatically through the redirect.
-
-Gemini 4 Argon is a deprecated Gemini 4 frontier reasoning model. Starting
-December 15, 2026, requests automatically route to
-[Gemini 4 Carbon](/docs/pricing#gemini-4-carbon).
-
-> **Note:**
-> 
-> Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
-
-Standard
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$4.00
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$20.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.20   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Grounding with Google Search*
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Grounding with Google Maps
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-search queries.
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[No](/docs/terms)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* A customer-submitted request to Gemini may result in one or
-more queries to Google Search. You will be charged for each individual search
-query performed.
-
-
-Batch
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$2.00
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$10.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.10   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[No](/docs/terms)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-Flex
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$2.00
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$10.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.10   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[No](/docs/terms)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-Priority
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$7.20
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$36.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.36   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Grounding with Google Search*
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Grounding with Google Maps
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-search queries.
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[No](/docs/terms)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* A customer-submitted request to Gemini may result in one or
-more queries to Google Search. You will be charged for each individual search
-query performed.
-
-
-Contributor
-
-> **Note:**
-> 
-> The Gemini API Contributor Tier is offered as a private preview on an
-> invite-only basis. Speed and reliability are equivalent to
-> [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-> email and see a callout in AI Studio.
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD*
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$2.00
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$10.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.10   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[Yes](/docs/logs-policy#contributor-tier)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* Discounts and model availability are subject to change.
-
 
 ## Gemini 3.8 Flash {#gemini-3.8-flash}
 
@@ -9386,6 +8900,75 @@ Used to improve our products
 </tbody>
 </table>
 
+## Lyria 4 {#lyria-4}
+
+*[`lyria-4`](/docs/models/lyria-4)*
+
+[Try in AI Studio](https://ai.studio/lyria4)
+
+Google's music generation and editing model for 48 kHz stereo songs up to 5
+minutes, instrumental audio references, and iterative song and stem editing.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per request in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Lyria 4 (Full Song)
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.10 per song*
+
+</th>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Billed per request, including each editing turn. Blocked requests aren't billed. See [Pricing and billing](/docs/music-generation#billing).
+
 ## Lyria 3.5 {#lyria-3-5}
 
 *[`lyria-3.5`](/docs/models/lyria-3.5)*
@@ -9509,6 +9092,114 @@ Not available
 <td>
 
 $0.08 per song
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Decision 2 {#gemini-decision-2}
+
+*[`gemini-decision-2`](/docs/models/gemini-decision-2)*
+
+[Try the API](/docs/decisions-api)
+
+Our latest multimodal decision model for yes/no, choice, and score
+evaluations across text, images, video, audio, and PDFs using the
+[Decisions API](/docs/decisions-api).
+
+Each request bills shared input tokens once, regardless of question count. Each
+question adds tokens for its own instructions, criteria, and formatting, and
+generates zero output tokens. [Batch API](/docs/batch-api) isn't supported.
+
+Standard
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price (text, image, video, audio, PDF)
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.10
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not applicable (0 output tokens)
+
+</td>
+<td>
+
+Not applicable (0 output tokens)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Not available
 
 </td>
 </tr>
