@@ -39,15 +39,24 @@ Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed a
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
 
-Gemini 4 Live — Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video.
+Gemini Live 1 — Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking and WebRTC support.
 
-*   *Model code* **gemini-4-live**
-*   *API* **Live API (WebSocket) only**
+*   *Model code* **gemini-live-1**
+*   *API* **Live Interactions (WebRTC/WS) & BidiGenerateContent**
 *   *Context* **128K tokens**
 *   *Max output* **64K tokens**
 *   *Modalities* **Audio, Video, Image, Text**
 
-[Try in AI Studio](https://aistudio.google.com/live?model=gemini-4-live) [/docs/models/gemini-4-live](/docs/models/gemini-4-live)
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-1) [/docs/models/gemini-live-1](/docs/models/gemini-live-1)
+
+Gemini Live Duplex 1 — Full-duplex audio-visual peer released on v1beta that listens, sees 1 FPS live video, and speaks simultaneously with backchannels and smooth barge-in.
+
+*   *Model code* **gemini-live-duplex-1**
+*   *Release* **v1beta (Free & Paid tiers)**
+*   *API* **Live Interactions (WebRTC & WebSocket) only**
+*   *Modalities* **Streaming Audio & 1 FPS Video**
+
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-duplex-1) [/docs/models/gemini-live-duplex-1](/docs/models/gemini-live-duplex-1)
 
 Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.
 
@@ -130,6 +139,30 @@ Endpoint
 <tr>
 <td>
 
+[Gemini Live 1](/docs/models/gemini-live-1) (Live Interactions API and `BidiGenerateContent`)
+
+</td>
+<td>
+
+`gemini-live-1`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) (Live Interactions API, `v1beta`)
+
+</td>
+<td>
+
+`gemini-live-duplex-1`
+
+</td>
+</tr>
+<tr>
+<td>
+
 [Gemini 4 Live](/docs/models/gemini-4-live) (Live API / WebSocket only)
 
 </td>
@@ -198,7 +231,7 @@ Endpoint
 
 [Gemini 3.5 Live Translate](/docs/models/gemini-3.5-live-translate-preview) — Preview — Previous-generation real-time speech-to-speech translation model. We recommend updating to Gemini 4 Live Translate.
 
-[Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview) — Preview — Legacy Live API preview model. We recommend updating to Gemini 4 Live.
+[Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview) — Preview — Legacy Live API preview model. We recommend updating to Gemini Live 1.
 
 [Gemini 3.1 Flash TTS](/docs/models/gemini-3.1-flash-tts-preview) — Preview — Legacy TTS preview model. We recommend updating to Gemini 3.8 Flash TTS or Gemini 3.8 Flash-Lite TTS.
 
@@ -688,22 +721,63 @@ Endpoint
 <tr>
 <th>
 
-[Gemini 4 Live](/docs/models/gemini-4-live)
+[Gemini Live 1](/docs/models/gemini-live-1)
 
 </th>
 <th>
+
+Production real-time conversational audio and video model across 70+
+languages and over 2,000 expressive voices with configurable thinking
+levels. Supports the **Live Interactions API (WebRTC and WebSocket)** and
+**`BidiGenerateContent` (WebSocket)**.
+
+</th>
+<th>
+
+`gemini-live-1`
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1)
+
+</td>
+<td>
+
+Full-duplex audio-visual peer model released on `v1beta`, supporting overlapping speech,
+backchannels, smooth barge-in, and continuous 1 FPS live vision (optimized
+for English with preset voices; performance, consistency, and voice quality
+in other languages may vary; not for always-on apps).
+**Live Interactions API (WebRTC and WebSocket) only**.
+
+</td>
+<td>
+
+`gemini-live-duplex-1`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Gemini 4 Live](/docs/models/gemini-4-live)
+
+</td>
+<td>
 
 Unified real-time multimodal audio model with fast default responses,
 configurable thinking levels, over 2,000 expressive voices, and Proactive
-Video. **Live API (WebSocket) only** (`BidiGenerateContent`; does not
-support `generateContent` or the Interactions API).
+Video. **Live API (WebSocket) only** (`BidiGenerateContent`;
+does not support `generateContent` or the Interactions API).
 
-</th>
-<th>
+</td>
+<td>
 
 `gemini-4-live`
 
-</th>
+</td>
 </tr>
 <tr>
 <td>
@@ -773,7 +847,7 @@ across 88 languages.
 <td>
 
 Previous-generation Live API model for low-latency voice agent experiences.
-We recommend updating to Gemini 4 Live.
+We recommend updating to Gemini Live 1.
 
 </td>
 <td>
@@ -791,7 +865,7 @@ We recommend updating to Gemini 4 Live.
 <td>
 
 Previous-generation Live API model with background reasoning for voice
-interactions. We recommend updating to Gemini 4 Live.
+interactions. We recommend updating to Gemini Live 1.
 
 </td>
 <td>
@@ -844,7 +918,7 @@ production workloads across 101 languages.
 </td>
 <td>
 
-Legacy audio-to-audio preview model. We recommend updating to Gemini 4 Live.
+Legacy audio-to-audio preview model. We recommend updating to Gemini Live 1.
 
 </td>
 <td>
@@ -879,8 +953,8 @@ Flash TTS or Gemini 3.8 Flash-Lite TTS.
 </td>
 <td>
 
-Our flagship Live API model for low-latency, bidirectional voice and video
-agents with native audio reasoning.
+Legacy Live API preview model for bidirectional voice and video agents
+(scheduled shutdown March 31, 2027). We recommend updating to Gemini Live 1.
 
 </td>
 <td>
