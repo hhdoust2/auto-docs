@@ -1,5 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import { remark } from 'remark';
+import remarkGfm from 'remark-gfm';
+import remarkHtml from 'remark-html';
 
 async function getDocsFromUrls() {
   const urlsPath = path.join(process.cwd(), 'urls.txt');
@@ -27,11 +30,11 @@ async function getDocsFromUrls() {
     }
   }
 
-  // گرفتن محتوای فایل‌ها از طریق لینک
+  // گرفتن محتوای فایلها از طریق لینک
   const docs = [];
   for (let item of items) {
     try {
-      // تبدیل لینک‌های گیت‌هاب معمولی به لینک خام (Raw) اگر لازم باشد
+      // تبدیل لینکهای گیتهاب معمولی به لینک خام (Raw) اگر لازم باشد
       let fetchUrl = item.url;
       if (fetchUrl.includes('github.com') && !fetchUrl.includes('raw.githubusercontent.com')) {
         fetchUrl = fetchUrl.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
@@ -58,7 +61,10 @@ async function getDocsFromUrls() {
     }
   }
 
-  return docs;
+  return Promise.all(docs.map(async (doc) => ({
+    ...doc,
+    htmlContent: String(await remark().use(remarkGfm).use(remarkHtml).process(doc.content))
+  })));
 }
 
 export default async function Home() {
@@ -66,6 +72,16 @@ export default async function Home() {
 
   return (
     <main style={{ padding: '10px', maxWidth: '800px', margin: '0 auto', fontFamily: 'sans-serif' }}>
+      <style>{`
+        .markdown-content { color: #24292f; line-height: 1.6; overflow-wrap: anywhere; }
+        .markdown-content table { border-collapse: collapse; min-width: 100%; width: max-content; margin: 1em 0; }
+        .markdown-content th, .markdown-content td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; vertical-align: top; }
+        .markdown-content th { background: #f6f8fa; font-weight: 600; }
+        .markdown-content tr:nth-child(even) { background: #f6f8fa; }
+        .markdown-content pre { overflow-x: auto; padding: 12px; background: #f6f8fa; border-radius: 6px; }
+        .markdown-content code { font-family: monospace; }
+        .markdown-content img { max-width: 100%; height: auto; }
+      `}</style>
       {docs.length === 0 ? (
         <p style={{ textAlign: 'center', color: '#666' }}>فایل urls.txt پیدا نشد یا خالی است.</p>
       ) : (
@@ -95,16 +111,7 @@ export default async function Home() {
               WebkitOverflowScrolling: 'touch', 
               background: '#fff' 
             }}>
-              <pre style={{ 
-                margin: 0, 
-                whiteSpace: 'pre', 
-                fontSize: '12px', 
-                fontFamily: 'monospace',
-                lineHeight: '1.4',
-                display: 'inline-block' 
-              }}>
-                {doc.content}
-              </pre>
+              <div className="markdown-content" dangerouslySetInnerHTML={{ __html: doc.htmlContent }} />
             </div>
           </details>
         ))
