@@ -474,8 +474,9 @@ The `free_model_daily_requests` field in the `GET /api/v1/key` response above re
    * Key writes: `POST /api/v1/keys`, `PATCH /api/v1/keys/{hash}`, and `DELETE /api/v1/keys/{hash}`
    * Key reads: `GET /api/v1/keys` and `GET /api/v1/keys/{hash}`
    * Current key and credits: `GET /api/v1/key` and `GET /api/v1/credits`
+   * Analytics: `GET /api/v1/analytics/meta` and `POST /api/v1/analytics/query`
 
-   Each endpoint counts separately, except that `PATCH` and `DELETE` on `/api/v1/keys/{hash}` share a count. The limits for key writes are lower than the limits for the other endpoints. These responses don't include `X-RateLimit-*` headers, so wait a few seconds and retry with exponential backoff.
+   Each endpoint counts separately, except that `PATCH` and `DELETE` on `/api/v1/keys/{hash}` share a count. The limits for key writes are lower than the limits for the other endpoints. When you reach the limit, the `429` response includes `Retry-After` (seconds until the limit resets) and the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers. Wait at least `Retry-After` seconds and add jitter before you retry; the count is approximate, so a retry can still return `429`.
 
 4. **New-account limits**: Accounts have a temporary per-model requests-per-minute limit on some paid models until a few days after they first add credits. The limit applies to accounts that haven't added credits yet and to older accounts that add credits for the first time, and it lifts automatically. Enterprise, Pro, and invoiced accounts don't have it. Requests over the limit fail with `429` and a message that starts with `Rate limit reached: new accounts are limited to`. Retry with exponential backoff.
 
@@ -504,7 +505,7 @@ A `429` error can come from two places:
 
 > [!NOTE]
 >
-> Successful inference responses do not include `X-RateLimit-*` headers. When OpenRouter itself returns a `429` error for a free-model or key-management limit, the error response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers describing the limit that was hit. When every attempted provider returned a retry hint, the error response also carries a `Retry-After` header. To monitor your remaining free-model daily quota before hitting a limit, call `GET /api/v1/key` as shown above. It doesn't report the key-management limit.
+> Successful inference responses do not include `X-RateLimit-*` headers. When OpenRouter itself returns a `429` error for a free-model or key-management limit, the error response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers describing the limit that was hit. Per-IP burst limits also send `Retry-After`. When every attempted provider returned a retry hint, the error response also carries a `Retry-After` header. To monitor your remaining free-model daily quota before hitting a limit, call `GET /api/v1/key` as shown above. It doesn't report the key-management limit.
 
 To resolve `429` errors:
 

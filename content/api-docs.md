@@ -32,7 +32,7 @@ Get one in the AnyModel cabinet, under API Keys. **Replace `<YOUR_API_KEY>` with
 | POST | /v1/messages | Messages (Anthropic format). Vendor-executed server tools are forwarded as sent: web_search and friends need an Anthropic pool, google_search needs a Gemini one; a pool that cannot run the requested tool is refused with 400 unsupported_builtin_tool. Sources come back as annotations[].url_citation. |
 | POST | /v1/responses | Responses API, used by Deep Research routes. Detailed below. |
 | GET | /v1/models | Catalog of callable models with prices. Detailed below. |
-| GET | /v1/models/{kind} | Same list filtered: image, video, tts, stt, embedding, rerank, image-to-text, web; audio for the audio tools (or one of sound-effects, speech-to-speech, audio-isolation, stem-separation, voice-design); image-tools for the image tools (or one of remove-background, upscale, erase, expand, restore, colorize). |
+| GET | /v1/models/{kind} | Same list filtered: image, video, tts, stt, embedding, rerank, image-to-text, web; audio for the audio tools (or one of sound-effects, speech-to-speech, audio-isolation, stem-separation, voice-design); image-recognition for the image recognition (or one of caption, detect, segment); image-tools for the image tools (or one of remove-background, upscale, erase, expand, restore, colorize). |
 | GET | /v1/models/info?id={id} | Metadata for one model: kind, endpoint, parameters, billing. |
 | GET | /v1/balance | Balance tokens left on the key. |
 | GET | /v1/dashboard/billing/subscription | The same balance in USD, in the shape one-api / new-api panels poll (hard_limit_usd; /v1/dashboard/billing/usage answers total_usage 0). Also /v1/dashboard/billing/credit_grants (total_available) and new-api's /v1/api/user/self (data.quota, 500000 per USD). Answered at zero balance. |
@@ -46,6 +46,9 @@ Get one in the AnyModel cabinet, under API Keys. **Replace `<YOUR_API_KEY>` with
 | POST | /v1/images/expand | A picture painted past its edges (outpaint). Detailed below (Image tools). |
 | POST | /v1/images/restore | An old photo repaired: noise, scratches, blur. Detailed below (Image tools). |
 | POST | /v1/images/colorize | A black-and-white photo in color, or a photo in black and white or sepia. Detailed below (Image tools). |
+| POST | /v1/images/caption | A picture described in words. Detailed below (Image recognition). |
+| POST | /v1/images/detect | The objects in a picture, each with a label and a box. Detailed below (Image recognition). |
+| POST | /v1/images/segment | A mask of every object in a picture. Detailed below (Image recognition). |
 | POST | /v1/videos/generations | Video generation (asynchronous). Detailed below. |
 | GET | /v1/videos/{request_id} | Poll a video job. |
 | GET | /v1/videos/{request_id}/content | Download the finished video through the gateway. |
@@ -137,7 +140,7 @@ curl -sS https://anymodel.org/v1/models -H "Authorization: Bearer $ANYMODEL_API_
 - `billing.rates` — per-unit charge that depends on a request parameter rather than one fixed number (video: balance tokens per second for each resolution).
 - `billing.coefficient` — whenever a `billing` block is present, it is `{ "input": number, "output": number }`, never a bare number. A flat-rate model reports the same value in both directions; partner routes priced per direction report two. Outside chat there is no direction: both numbers are equal and the charge uses `output`.
 - `billing.cache_read_discount` — Claude and Chinese chat models (DeepSeek, GLM, Kimi, Qwen and others) only, present while the cache-read discount is on: the fraction by which a prompt token the upstream served from its prompt cache is cheaper than a fresh one (`0.03` = 3% off `coefficient.input`). Absent means cache reads cost the same as fresh input.
-- Text models carry no `kind` field — `kind` appears only on image, video, tts, stt, embedding, rerank, imageToText, web and moderation entries, and on the audio and image tools, whose kinds are their own (`soundEffects`, `backgroundRemoval`, …) and whose `endpoint` says where to call them. There is no `/v1/models/{kind}` slug for text: list them from `GET /v1/models` and keep the entries without a `kind`. (`imageToText` models are vision chat models: they are called on `/v1/chat/completions` like text ones and are metered per token.)
+- Text models carry no `kind` field — `kind` appears only on image, video, tts, stt, embedding, rerank, imageToText, web and moderation entries, and on the audio and image tools and the image recognition, whose kinds are their own (`soundEffects`, `backgroundRemoval`, `objectDetection`, …) and whose `endpoint` says where to call them. There is no `/v1/models/{kind}` slug for text: list them from `GET /v1/models` and keep the entries without a `kind`. (`imageToText` models are vision chat models: they are called on `/v1/chat/completions` like text ones and are metered per token.)
 
 ### Use the id exactly as the catalog returns it
 
@@ -1000,6 +1003,92 @@ curl -sS https://anymodel.org/v1/images/colorize -H "Authorization: Bearer <YOUR
 | --- | --- |
 | Price | Per picture, whatever its size: remove-background 180,000 tokens ($0.009), upscale 640,000 tokens ($0.032), erase 320,000 tokens ($0.016), expand 320,000 tokens ($0.016), restore 400,000 tokens ($0.020), colorize 400,000 tokens ($0.020). The catalog shows each as billing.unit image, base_tokens 100,000 and its coefficient.output. |
 | Charge | The price is held from the balance before the call and booked only when the picture comes back. A refused, failed or timed-out request costs nothing, and neither does one the client stopped waiting for. |
+
+## Image recognition
+
+Three operations on their own endpoints, with the same key and balance as the rest of the API: POST /v1/images/caption describes a picture in words; POST /v1/images/detect finds the objects in it, each with a label and a box; POST /v1/images/segment returns a mask of every object in it. Send the picture as to the image tools: a file in image (multipart/form-data), or in JSON a data URL, bare base64 or an http(s) link (also { "image_url": ... }): PNG, JPEG or WebP, up to 20 MiB and 16.8 MP, at least 16 px on each side. The model field may be left out: each operation has one model, listed by GET /v1/models/image-recognition. The answer is a JSON object; boxes are in the picture's own pixels, as it is seen (its EXIF orientation applied). Answers are synchronous: a request not answered within 115 seconds is stopped with 504 and nothing is charged.
+
+**Describe a picture**
+
+```bash
+curl -sS https://anymodel.org/v1/images/caption \
+  -X POST \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "image": "https://example.com/photo.jpg",
+  "detail": "short",
+  "language": "en"
+}' | jq -r ".caption"
+```
+
+**Find objects**
+
+```bash
+curl -sS https://anymodel.org/v1/images/detect \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@street.jpg \
+  -F objects="car, traffic light"
+```
+
+**Answer of detect**
+
+```json
+{
+  "created": 1765700000,
+  "model": "anymedia/detect",
+  "width": 1280,
+  "height": 720,
+  "objects": [
+    {
+      "label": "car",
+      "box": {
+        "xmin": 102,
+        "ymin": 380,
+        "xmax": 518,
+        "ymax": 690
+      }
+    },
+    {
+      "label": "traffic light",
+      "box": {
+        "xmin": 840,
+        "ymin": 40,
+        "xmax": 902,
+        "ymax": 210
+      }
+    }
+  ]
+}
+```
+
+**Masks of every object**
+
+```bash
+curl -sS https://anymodel.org/v1/images/segment \
+  -H "Authorization: Bearer <YOUR_API_KEY>" \
+  -F image=@room.jpg \
+  -F max_masks=5 > masks.json
+jq -r ".masks[0].mask" masks.json | base64 --decode > mask-0.png
+```
+
+| Parameter | Description |
+| --- | --- |
+| model | Optional on every operation: anymedia/caption on /v1/images/caption, anymedia/detect on /v1/images/detect, anymedia/segment on /v1/images/segment. A model of another operation is refused with 400 naming the one this endpoint takes. |
+| image | Required. The picture: a file field in multipart/form-data, or in JSON a data URL (data:image/png;base64,...), bare base64, an http(s) link, or { "image_url": ... }. PNG, JPEG or WebP, up to 20 MiB and 16.8 MP, at least 16 px on each side. |
+| detail (caption) | Optional: short, normal, long — one sentence, two or three, or a detailed paragraph; normal by default. |
+| language (caption) | Optional: the language of the caption, by name or code (en, ru, pt-BR, Spanish), up to 40 characters of letters, spaces and hyphens; English by default. |
+| objects (detect) | Optional: what to find — names of objects, up to 20 of up to 60 characters each: in JSON an array of strings, in a form the names separated by commas. An object found is labelled with the name it was asked by (a label the model wrote that names none of them is kept as written). Without objects the model lists the distinct objects it sees, labelled in English. |
+| max_objects (detect) | Optional, 1–50; 25 by default: the most prominent objects first. |
+| max_masks (segment) | Optional, 1–50; 20 by default: the masks the model is surest of first. |
+| Answer | caption: { "created", "model", "caption" }. detect: { "created", "model", "width", "height", "objects": [{ "label", "box": { "xmin", "ymin", "xmax", "ymax" } }] } — boxes in pixels; no confidence score: the model names what it sees; an empty list when nothing is found. segment: { "created", "model", "width", "height", "masks": [{ "score", "area", "box", "mask" }] } — mask is a PNG of the picture's size in base64, white where the object is; score — the model's confidence in the mask, 0 to 1; area — its white pixels; box — around them (null for a mask with none). Masks may overlap or nest; a picture with nothing to tell apart gets one mask of the whole picture. Masks have no labels: to name what they cover, compare their boxes with those of detect. |
+| People | The models are told not to identify people: a caption describes a person by what is visible, without a name. There is no face comparison or age estimation. |
+| Errors | 400 with a code for what to change before anything is charged — invalid_request (a value out of its range: detail, language, objects, max_objects, max_masks, n, response_format), image_required, invalid_image, invalid_image_size, input_url_unreachable (the picture's link could not be downloaded), unknown_parameter (a field the operation does not read), model_not_found; 413 image_too_large (the picture over 20 MiB) and image_request_too_large (the whole request); 415 unsupported_content_type; 504 when the answer was not ready in time; 502 image_tool_failed when the model answered with nothing usable; 503 model_unavailable with Retry-After when the model did not answer; 503 tool_unavailable when the operation is temporarily unavailable; 503 image_tools_busy with Retry-After when the server is busy with other pictures; 503 service_unavailable with Retry-After when the operation's provider cannot serve right now; 404 model_not_found while no provider of the operation is connected; 502 result_too_large when the masks came out larger than 64 MiB together or one over 16 MiB — ask for fewer with max_masks. Nothing is charged on any of them. |
+
+| Billing | Description |
+| --- | --- |
+| Price | Per picture, whatever its size and whatever the answer holds: caption 20,000 tokens ($0.001), detect 40,000 tokens ($0.002), segment 200,000 tokens ($0.010). The catalog shows each as billing.unit image, base_tokens 100,000 and its coefficient.output. |
+| Charge | The price is held from the balance before the call and booked only when the answer comes back — an empty list of objects is an answer too. A refused, failed or timed-out request costs nothing, and neither does one the client stopped waiting for. |
 
 ## Long-running image requests
 
