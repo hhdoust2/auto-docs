@@ -24,7 +24,7 @@ OpenRouter enforces three kinds of limits:
 | - | - | - | - |
 | [Credit limits](#credit-limits) | How much you can spend (account balance, per-key credit caps, and the in-flight spending budget) | `402` | `GET /api/v1/credits` (account balance); `GET /api/v1/key` → `limit_remaining` (per-key cap); `error.metadata.limit_source` on the error response |
 | [Budget limits](#budget-limits) | Spend caps an org admin configured: guardrail budgets, workspace budgets, and the key's own limit once it is spent | `403` | `GET /api/v1/key` → `budgets` and `effective_budget`; `error.metadata` on the error response |
-| [Rate limits](#rate-limits) | How many requests or tokens you can send (org-configured [capacity limits](https://openrouter.ai/docs/guides/features/guardrails/capacity-limits.md), free-model request caps, key-management caps, per-IP burst limits, new-account limits, and DDoS protection) | `429` | `X-Ratelimit-*-Tokens` / `X-Ratelimit-*-Requests` headers when a capacity limit applies; `X-RateLimit-*` headers on free-model, key-management, and per-IP errors |
+| [Rate limits](#rate-limits) | How many requests or tokens you can send (org-configured [capacity limits](https://openrouter.ai/docs/guides/features/guardrails/capacity-limits.md), free-model request caps, key-management caps, per-IP burst limits, new-account limits, and DDoS protection) | `429` | `X-Ratelimit-*-Tokens` / `X-Ratelimit-*-Requests` headers when a capacity limit applies; `X-RateLimit-*` headers on free-model, key-management, per-IP, and new-account limit errors |
 
 ## Checking your limits
 
@@ -331,6 +331,8 @@ Credit limits govern how much you can spend. They come from three places:
 
 OpenRouter charges a request when it finishes, so many requests running at the same time could commit more than your balance covers before any of them settles. To prevent that, OpenRouter estimates each paid request's cost up front at the endpoint's prices. For chat and completion requests, the estimate covers input tokens plus the completion tokens allowed by `max_tokens` up to a fixed per-request cap (the cap is used when `max_tokens` is not set). Dedicated Image API (`POST /api/v1/images`) requests are also held against your in-flight spending budget based on the endpoint's estimated image cost. Video API (`POST /api/v1/videos`) jobs are held at the job's estimated cost, which for most models grows with the requested `duration` and `resolution`. Some models use a fixed or maximum-duration up-front estimate instead — for example, Runway Aleph 2 holds for its maximum supported input duration and fixed-estimate upscale models such as FLUX Video Upscale hold a fixed estimate — which can reserve more up front than a short clip will ultimately bill (the final charge on completion is still the actual cost). Other video-to-video models probe the source video's duration when available. The hold lasts while the job renders, not only while the submit request is open, so long-running video jobs count against the budget until they complete, fail, or are cancelled. Per-request fees and plugin charges on token-priced endpoints are not part of the estimate. The estimate is held against your account while the request runs. When the request completes or fails, the hold is replaced by the request's actual cost for a short settlement window, and then released.
 
+In Chat, open **Advanced settings** on the model, expand **Sampling Parameters**, and set **Max tokens** to a positive value (a value of 0 leaves the limit unset). If **Max tokens** is already set, lower it to reduce the estimated cost.
+
 The total that can be held at once is your in-flight spending budget: a fraction of your current credit balance, up to a fixed ceiling, shared across all paid requests on your account (chat/text completions, Image API, and Video API), whether sent through the API or the OpenRouter web UI (Chatroom and model Playground). A request whose estimated cost does not fit alongside your running and recently completed requests is rejected with `402` before it reaches a provider, even though your balance is positive. The error's `metadata` says which case you hit:
 
 * `"reason": "in_flight_budget_exhausted"` with `"limit_source": "openrouter_in_flight_budget"`: your running and recently completed requests already fill the budget. This is transient and can occur with no request still running, while recent costs are settling. The response includes a `Retry-After` header; wait for it and retry.
@@ -371,6 +373,8 @@ Budget limits are spend caps an org admin configures. They come from three place
 1. **Guardrail budgets**: a `limit_usd` with a `reset_interval` on the workspace default guardrail (checked against the member's combined spend, then against the key's own spend), on the guardrail assigned to the member, and on the guardrail assigned to the API key. See [Guardrails](https://openrouter.ai/docs/guides/features/guardrails.md).
 2. **Workspace budgets**: caps on the whole workspace's spend per interval. See [Workspace budgets](https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets.md).
 3. **The key's own limit**: the `limit` field above, once its window is spent.
+
+OpenRouter skips budget limit checks only when every candidate model endpoint for your request is free and the request uses no paid plugins. If your request can fall back to a paid model or uses a paid plugin, such as Web Search, or the Fusion server tool, OpenRouter still checks your budget limits.
 
 Spend windows are UTC: a daily budget resets at 00:00 UTC, a weekly one on Monday 00:00 UTC, a monthly one on the first of the month 00:00 UTC. A lifetime workspace budget never resets.
 
@@ -448,6 +452,10 @@ A request that a budget blocks fails with `403` before it reaches a provider. Th
 * `resets_at` is the ISO 8601 UTC instant the window rolls over, or `null` for a lifetime workspace budget. Retrying before it will fail the same way; there is no `Retry-After` header because the wait is usually hours or days.
 * Call `GET /api/v1/key` before a long task and watch `effective_budget.remaining_usd` to avoid hitting the cap partway through.
 
+> [card] [Cap spend per member and key](https://learn.openrouter.ai/courses/guardrails/cap-spend)
+>
+> Learn how budget policies cap per-member and per-key spend and how they work alongside workspace budgets. Takes 8 minutes.
+
 ## Rate limits
 
 Rate limits govern how many requests you can make. There are a few rate limits that apply to certain types of requests, regardless of account status:
@@ -478,7 +486,7 @@ The `free_model_daily_requests` field in the `GET /api/v1/key` response above re
 
    Each endpoint counts separately, except that `PATCH` and `DELETE` on `/api/v1/keys/{hash}` share a count. The limits for key writes are lower than the limits for the other endpoints. When you reach the limit, the `429` response includes `Retry-After` (seconds until the limit resets) and the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers. Wait at least `Retry-After` seconds and add jitter before you retry; the count is approximate, so a retry can still return `429`.
 
-4. **New-account limits**: Accounts have a temporary per-model requests-per-minute limit on some paid models until a few days after they first add credits. The limit applies to accounts that haven't added credits yet and to older accounts that add credits for the first time, and it lifts automatically. Enterprise, Pro, and invoiced accounts don't have it. Requests over the limit fail with `429` and a message that starts with `Rate limit reached: new accounts are limited to`. Retry with exponential backoff.
+4. **New-account limits**: Accounts have a temporary per-model requests-per-minute limit on some paid models until a few days after they first add credits. The limit applies to accounts that haven't added credits yet and to older accounts that add credits for the first time, and it lifts automatically. Enterprise, Pro, and invoiced accounts don't have it. Requests over the limit fail with `429` and a message that starts with `Rate limit reached: new accounts are limited to`. The error's `error.metadata.limit_source` is `openrouter_new_account`. The response includes the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers. `X-RateLimit-Reset` gives the time the per-minute count resets, in milliseconds since the Unix epoch. It doesn't tell you when the temporary limit lifts. This limit doesn't send `Retry-After`. Wait until the reset time before you retry, or retry with exponential backoff.
 
 5. **DDoS protection**: Cloudflare's DDoS protection will block requests that dramatically exceed reasonable usage.
 
